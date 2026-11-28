@@ -9,6 +9,7 @@ import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
 import com.example.scraper.databinding.FragmentResponseScreenBinding
 import kotlinx.coroutines.launch
+import com.bumptech.glide.Glide
 
 class Response_screen : Fragment() {
 
@@ -37,9 +38,26 @@ class Response_screen : Fragment() {
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.uiState.collect { state ->
                 val username = state.profileInfo?.username ?: " "
-
+                setProfileHeader(state.profileInfo)
             }
         }
+    }
+
+    fun setProfileHeader(profileInfo: profileInfo ?){
+
+        Glide.with(this)
+            .load(profileInfo?.avatarUrl)
+            .placeholder(R.drawable.ic_spy_app_logo)
+            .error(R.drawable.ic_spy_app_logo)
+            .into(viewBinding.profilePicture)
+
+        viewBinding.tvHeaderUsername.text = profileInfo?.username
+        viewBinding.postsCount.text = profileInfo?.postsCount.toString()
+        viewBinding.followersCount.text = profileInfo?.followersCount.toString()
+        viewBinding.followingCount.text = profileInfo?.followingCount.toString()
+        viewBinding.fullName.text = profileInfo?.fullName
+        viewBinding.bio.text = profileInfo?.biography
+        viewBinding.externalLink.text = profileInfo?.externalUrl
     }
 
 }
