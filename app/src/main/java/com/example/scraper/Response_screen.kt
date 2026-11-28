@@ -41,6 +41,40 @@ class Response_screen : Fragment() {
                 setProfileHeader(state.profileInfo)
             }
         }
+
+        viewBinding.cardStories.setOnClickListener {
+            updateSelectedPill(viewBinding.cardStories)
+
+            viewBinding.contentRecycler.adapter = storyAdapter
+        }
+
+        viewBinding.cardPosts.setOnClickListener {
+            updateSelectedPill(it)
+
+            viewBinding.contentRecycler.adapter = postAdapter
+        }
+
+        viewBinding.cardReels.setOnClickListener {
+            updateSelectedPill(it)
+
+            viewBinding.contentRecycler.adapter = reelsAdapter
+        }
+
+        viewBinding.cardHighlights.setOnClickListener {
+            updateSelectedPill(it)
+
+            viewBinding.contentRecycler.adapter = highlightAdapter
+        }
+
+    }
+
+    private fun updateSelectedPill(selectedPill: View) {
+        viewBinding.cardStories.isSelected = false
+        viewBinding.cardPosts.isSelected = false
+        viewBinding.cardReels.isSelected = false
+        viewBinding.cardHighlights.isSelected = false
+
+        selectedPill.isSelected = true
     }
 
     fun setProfileHeader(profileInfo: profileInfo ?){
@@ -59,5 +93,7 @@ class Response_screen : Fragment() {
         viewBinding.bio.text = profileInfo?.biography
         viewBinding.externalLink.text = profileInfo?.externalUrl
     }
+
+
 
 }
