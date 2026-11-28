@@ -29,8 +29,8 @@ class Home_fragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
         binding.searchButton.setOnClickListener {
-            val query = binding.searchInput.text
-
+            val query = binding.searchInput.text.toString()
+            viewModel.getProfile(BuildConfig.API_Token ,query)
         }
     }
 
