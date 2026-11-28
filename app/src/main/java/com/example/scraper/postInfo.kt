@@ -19,5 +19,6 @@ data class media(
 )
 
 data class audio(
-    val url: String
+    val url: String,
+    val bitrate: Int
 )
