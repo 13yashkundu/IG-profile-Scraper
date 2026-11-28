@@ -4,9 +4,13 @@ import android.os.Bundle
 import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
+import androidx.fragment.app.activityViewModels
 import android.view.ViewGroup
 import com.example.scraper.databinding.FragmentHomeFragmentBinding
 class Home_fragment : Fragment() {
+
+    private val viewModel : Home_ViewModel by activityViewModels()
+
 
     private var viewBinding : FragmentHomeFragmentBinding? = null
     private val binding get() = viewBinding!!
