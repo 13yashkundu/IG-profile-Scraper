@@ -19,13 +19,15 @@ class Home_ViewModel : ViewModel() {
     val repository : Home_Repository = Home_Repository()
 
     fun getProfile(apiKey : String , userName : String){
+
         viewModelScope.launch {
-            val cleanUsername = userName.trim()
-            if (cleanUsername.isEmpty()){
-                _uiState.value = _uiState.value.copy(errMsg = "Enter a valid username")
+            val cleanUsername = userName.trim().replace("@", "")
+
+            if (cleanUsername.isEmpty()) {
+                _uiState.value = _uiState.value.copy(errMsg = "Please enter a valid username")
                 return@launch
             }
-            repository.getProfile(apiKey ,cleanUsername)
+            repository.getProfile(apiKey ,userName)
         }
     }
 

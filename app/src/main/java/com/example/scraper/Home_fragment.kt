@@ -6,7 +6,11 @@ import android.view.LayoutInflater
 import android.view.View
 import androidx.fragment.app.activityViewModels
 import android.view.ViewGroup
+import android.widget.Toast
+import androidx.lifecycle.lifecycleScope
 import com.example.scraper.databinding.FragmentHomeFragmentBinding
+import kotlinx.coroutines.launch
+
 class Home_fragment : Fragment() {
 
     private val viewModel : Home_ViewModel by activityViewModels()
@@ -28,9 +32,33 @@ class Home_fragment : Fragment() {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
+
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.uiState.collect { state ->
+                if (state.errMsg.isNotEmpty()){
+                    Toast.makeText(requireContext(), state.errMsg, Toast.LENGTH_SHORT).show()
+                }
+
+                if (state.profileInfo != null){
+                    parentFragmentManager.beginTransaction()
+                        .replace(R.id.fragment_container, Response_screen())
+                        .addToBackStack(null)
+                        .commit()
+                }
+            }
+        }
+
         binding.searchButton.setOnClickListener {
-            val query = binding.searchInput.text.toString()
-            viewModel.getProfile(BuildConfig.API_Token ,query)
+
+            val userName = binding.searchInput.text.toString()
+
+            val cleanUsername = userName.trim()
+            if (cleanUsername.isEmpty()) {
+                binding.searchInput.error = "Enter a username"
+                return@setOnClickListener
+            }
+            viewModel.getProfile(BuildConfig.API_Token, cleanUsername)
+
         }
     }
 
