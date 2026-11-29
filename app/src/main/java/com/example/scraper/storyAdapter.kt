@@ -3,9 +3,12 @@ package com.example.scraper
 import android.net.Uri
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.core.os.postDelayed
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.scraper.databinding.StoriesScreenBinding
+import android.os.Handler
+import android.os.Looper
 
 class storyAdapter(val storyList: List<StoryItem>) :
     RecyclerView.Adapter<storyAdapter.storyViewHolder>() {
@@ -31,8 +34,28 @@ class storyAdapter(val storyList: List<StoryItem>) :
         if (videoUrl.isNotEmpty()) {
             holder.binding.storyVideoView.setVideoURI(Uri.parse(videoUrl))
             holder.binding.storyVideoView.setOnPreparedListener { mp ->
-                mp.isLooping = true // Loop story video
+                mp.isLooping = false
                 holder.binding.storyVideoView.start()
+
+                val handler = Handler(Looper.getMainLooper())
+                val updateProgress = object : Runnable{
+                    override fun run() {
+                        val currentPos = holder.binding.storyVideoView.currentPosition
+                        val totalDuration = holder.binding.storyVideoView.duration
+
+                        if (totalDuration>0){
+                            val progressPercent = (currentPos * 100) / totalDuration
+                            holder.binding.storyProgress1.progress = progressPercent
+                        }
+                        if (holder.binding.storyVideoView.isPlaying){
+                            handler.postDelayed(this,30)
+                        }
+                    }
+                }
+                handler.post(updateProgress)
+            }
+            holder.binding.storyVideoView.setOnCompletionListener {
+                holder.binding.storyProgress1.progress = 100
             }
         }
 

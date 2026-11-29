@@ -45,7 +45,7 @@ class Response_screen : Fragment() {
         viewBinding.cardStories.setOnClickListener {
             updateSelectedPill(viewBinding.cardStories)
 
-            val storyList : List<StoryItems> = viewModel.uiState.value.stroyList
+            val storyList : List<StoryItem> = viewModel.uiState.value.stroyList
             viewBinding.contentRecycler.adapter = storyAdapter(storyList)
         }
 
