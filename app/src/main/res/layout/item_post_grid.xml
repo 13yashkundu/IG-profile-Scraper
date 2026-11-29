@@ -5,23 +5,22 @@
     android:id="@+id/card_post_grid_item"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_margin="1.5dp"
+    android:layout_margin="2dp"
     android:clickable="true"
     android:focusable="true"
     app:cardBackgroundColor="@color/card_bg_dark"
-    app:cardCornerRadius="4dp"
+    app:cardCornerRadius="8dp"
     app:cardElevation="0dp"
-    app:strokeWidth="0dp"
-    tools:layout_height="120dp"
-    tools:layout_width="120dp">
+    app:rippleColor="#33FFFFFF"
+    app:strokeColor="#1AFFFFFF"
+    app:strokeWidth="1dp"
+    tools:layout_width="130dp">
 
-    <!-- 1:1 Square Ratio Frame for Instagram Grid -->
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:minHeight="100dp">
+        android:layout_height="wrap_content">
 
-        <!-- Post Thumbnail Image -->
+        <!-- Post Thumbnail (Use "4:5" for modern IG style, or "1:1" for square) -->
         <ImageView
             android:id="@+id/img_post_grid_thumbnail"
             android:layout_width="0dp"
@@ -30,33 +29,44 @@
             android:scaleType="centerCrop"
             android:src="@drawable/ic_spy_hat_glasses"
             app:layout_constraintBottom_toBottomOf="parent"
-            app:layout_constraintDimensionRatio="1:1"
+            app:layout_constraintDimensionRatio="4:5"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
-        <!-- Top Right Post Type Badge (Carousel / Video Indicator) -->
-        <ImageView
-            android:id="@+id/img_post_type_badge"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+        <!-- Top Right Post Type Badge (Carousel / Video / Reel) -->
+        <FrameLayout
+            android:id="@+id/badge_type_container"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
             android:layout_margin="6dp"
-            android:contentDescription="Post Type"
-            android:src="@drawable/ic_carousel"
+            android:background="@drawable/bg_circle_badge"
+            android:elevation="2dp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:tint="@color/white" />
+            app:layout_constraintTop_toTopOf="parent">
 
-        <!-- Bottom Likes Overlay Badge -->
+            <ImageView
+                android:id="@+id/img_post_type_badge"
+                android:layout_width="13dp"
+                android:layout_height="13dp"
+                android:layout_gravity="center"
+                android:contentDescription="Post Type"
+                android:src="@drawable/ic_carousel"
+                app:tint="@color/white" />
+        </FrameLayout>
+
+        <!-- Smooth Gradient Scrim & Likes Overlay -->
         <LinearLayout
             android:id="@+id/likes_overlay"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:background="#60000000"
+            android:background="@drawable/bg_post_bottom_scrim"
             android:gravity="center_vertical"
             android:orientation="horizontal"
-            android:paddingHorizontal="6dp"
-            android:paddingVertical="3dp"
+            android:paddingStart="7dp"
+            android:paddingTop="18dp"
+            android:paddingEnd="7dp"
+            android:paddingBottom="6dp"
             app:layout_constraintBottom_toBottomOf="@+id/img_post_grid_thumbnail"
             app:layout_constraintEnd_toEndOf="@+id/img_post_grid_thumbnail"
             app:layout_constraintStart_toStartOf="@+id/img_post_grid_thumbnail">
@@ -65,10 +75,19 @@
                 android:id="@+id/tv_post_likes"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:drawablePadding="4dp"
+                android:ellipsize="end"
                 android:fontFamily="sans-serif-medium"
-                android:text="❤️ 12.4k"
+                android:gravity="center_vertical"
+                android:maxLines="1"
+                android:shadowColor="#99000000"
+                android:shadowDx="0"
+                android:shadowDy="1"
+                android:shadowRadius="3"
+                android:text="12.4k"
                 android:textColor="@color/white"
-                android:textSize="10sp" />
+                android:textSize="11sp"
+                app:drawableStartCompat="@drawable/ic_heart_small" />
         </LinearLayout>
 
     </androidx.constraintlayout.widget.ConstraintLayout>
