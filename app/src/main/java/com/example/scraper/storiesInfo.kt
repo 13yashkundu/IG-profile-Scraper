@@ -1,10 +1,10 @@
 package com.example.scraper
 
 data class storiesInfo(
-    val result: StoryResultData? = null
+    val result: StoryItems? = null
 )
 
-data class StoryResultData(
+data class StoryItems(
     val items: List<StoryItem>? = emptyList()
 )
 data class StoryItem(

@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/black"
-    tools:context=".story_screen">
+    tools:context=".Response_screen">
 
     <!-- Built-in Video Player View -->
     <VideoView
@@ -41,15 +41,6 @@
             android:progress="100"
             android:progressDrawable="@drawable/bg_purple_accent_gradient" />
 
-        <ProgressBar
-            android:id="@+id/story_progress_2"
-            style="?android:attr/progressBarStyleHorizontal"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:max="100"
-            android:progress="35"
-            android:progressDrawable="@drawable/bg_purple_accent_gradient" />
 
     </LinearLayout>
 

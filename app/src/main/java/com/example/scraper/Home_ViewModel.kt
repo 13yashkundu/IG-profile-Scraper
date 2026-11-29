@@ -11,7 +11,7 @@ data class HomeUiState(
     val isSearching : Boolean = false,
     val errMsg : String = "",
     val postList : List<items> = emptyList(),
-    val stroyList : List<storiesInfo> = emptyList(),
+    val stroyList : List<StoryItems> = emptyList(),
     val highlightList : List<highlightInfo> = emptyList()
 )
 
