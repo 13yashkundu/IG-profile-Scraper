@@ -58,15 +58,14 @@ class Response_screen : Fragment() {
         viewBinding.cardReels.setOnClickListener {
             updateSelectedPill(it)
 
-
-            viewBinding.contentRecycler.adapter = reelsAdapter()
+            // viewBinding.contentRecycler.adapter = reelsAdapter()
         }
 
         viewBinding.cardHighlights.setOnClickListener {
             updateSelectedPill(it)
 
-            val highlightList : List<highlightInfo> = viewModel.uiState.value.highlightList
-            viewBinding.contentRecycler.adapter = highlightAdapter(highlightList)
+            // val highlightList : List<highlightInfo> = viewModel.uiState.value.highlightList
+            // viewBinding.contentRecycler.adapter = highlightAdapter(highlightList)
         }
 
     }
