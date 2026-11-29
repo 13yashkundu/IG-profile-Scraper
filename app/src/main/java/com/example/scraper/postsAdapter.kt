@@ -5,52 +5,51 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.example.scraper.databinding.ItemPostGridBinding
+import com.example.scraper.databinding.ItemPostBinding
 
-class postsAdapter (val postsList : List<items>) : RecyclerView.Adapter<postsAdapter.postViewHolder>(){
+class postsAdapter(val postsList: List<items>) :
+    RecyclerView.Adapter<postsAdapter.postViewHolder>() {
 
-    class postViewHolder(val view : ItemPostGridBinding) : RecyclerView.ViewHolder(view.root)
+    class postViewHolder(val view: ItemPostBinding) : RecyclerView.ViewHolder(view.root)
 
-    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): postsAdapter.postViewHolder {
-        val view = ItemPostGridBinding.inflate(
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): postViewHolder {
+        val view = ItemPostBinding.inflate(
             LayoutInflater.from(parent.context),
-            parent,false
+            parent, false
         )
         return postViewHolder(view)
     }
 
     override fun onBindViewHolder(holder: postViewHolder, position: Int) {
         val currentItem = postsList[position]
+        val firstMedia = currentItem.media?.firstOrNull()
+        val thumbnailUrl = firstMedia?.thumbnailUrl ?: firstMedia?.url ?: ""
 
-        val thumbnailUrl = currentItem.media?.firstOrNull()?.thumbnailUrl
-
-        Glide.with(holder.view.imgPostGridThumbnail)
+        Glide.with(holder.itemView.context)
             .load(thumbnailUrl)
+            .placeholder(R.drawable.ic_spy_hat_glasses)
             .error(R.drawable.ic_spy_hat_glasses)
             .into(holder.view.imgPostGridThumbnail)
 
-        holder.view.tvPostLikes.text = currentItem.media?.firstOrNull()?.likeCount.toString()
+        val likes = firstMedia?.likeCount
+        holder.view.tvPostLikes.text = if (likes != null && likes > 0) likes.toString() else " "
 
-
-            holder.view.imgPostTypeBadge.apply {
-                when (currentItem.type){
-                    "video" -> {
-                        setImageResource(R.drawable.ic_play)
-                    }
-                    "image" ->{
-                        setImageResource(R.drawable.ic_carousel)
-                    }
-                    else -> {
-                        visibility = View.GONE
-                    }
+        holder.view.imgPostTypeBadge.apply {
+            when (currentItem.type?.lowercase()) {
+                "video" -> {
+                    visibility = View.VISIBLE
+                    setImageResource(R.drawable.ic_play)
+                }
+                "image", "carousel" -> {
+                    visibility = View.VISIBLE
+                    setImageResource(R.drawable.ic_carousel)
+                }
+                else -> {
+                    visibility = View.GONE
+                }
             }
         }
-
-
     }
 
-    override fun getItemCount(): Int {
-        return postsList.size
-    }
-
+    override fun getItemCount(): Int = postsList.size
 }
