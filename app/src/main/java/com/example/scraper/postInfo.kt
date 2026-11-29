@@ -21,7 +21,11 @@ data class media(
     val height: Int? = 0,
     val duration: Double? = 0.0,
     val hasAudio: Boolean? = false,
-    val audio: audio? = null
+    val audio: audio? = null,
+    val caption : String? = " ",
+    val takenAt : Long = 0L,
+    val commentCount : Int
+
 )
 
 data class audio(
