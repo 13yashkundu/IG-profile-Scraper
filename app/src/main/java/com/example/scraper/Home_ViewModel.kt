@@ -9,7 +9,10 @@ import kotlinx.coroutines.launch
 data class HomeUiState(
     val profileInfo : profileInfo? = null,
     val isSearching : Boolean = false,
-    val errMsg : String = ""
+    val errMsg : String = "",
+    val postList : List<items> = emptyList(),
+    val stroyList : List<storiesInfo> = emptyList(),
+    val highlightList : List<highlightInfo> = emptyList()
 )
 
 class Home_ViewModel : ViewModel() {

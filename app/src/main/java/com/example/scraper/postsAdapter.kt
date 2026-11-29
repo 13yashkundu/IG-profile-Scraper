@@ -9,7 +9,7 @@ import com.example.scraper.databinding.ItemPostGridBinding
 
 class postsAdapter (val postsList : List<items>) : RecyclerView.Adapter<postsAdapter.postViewHolder>(){
 
-    class postViewHolder(val view : ItemPostGridBinding) : RecyclerView.ViewHolder(view)
+    class postViewHolder(val view : ItemPostGridBinding) : RecyclerView.ViewHolder(view.root)
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): postsAdapter.postViewHolder {
         val view = ItemPostGridBinding.inflate(

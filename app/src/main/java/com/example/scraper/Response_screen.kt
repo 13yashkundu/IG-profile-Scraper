@@ -45,25 +45,28 @@ class Response_screen : Fragment() {
         viewBinding.cardStories.setOnClickListener {
             updateSelectedPill(viewBinding.cardStories)
 
-            viewBinding.contentRecycler.adapter = storyAdapter
+            val storyList : List<storiesInfo> = viewModel.uiState.value.stroyList
+            viewBinding.contentRecycler.adapter = storyAdapter(storyList)
         }
 
         viewBinding.cardPosts.setOnClickListener {
             updateSelectedPill(it)
-
-            viewBinding.contentRecycler.adapter = postAdapter
+            val postList : List<items> = viewModel.uiState.value.postList
+            viewBinding.contentRecycler.adapter = postsAdapter(postList)
         }
 
         viewBinding.cardReels.setOnClickListener {
             updateSelectedPill(it)
 
-            viewBinding.contentRecycler.adapter = reelsAdapter
+
+            viewBinding.contentRecycler.adapter = reelsAdapter()
         }
 
         viewBinding.cardHighlights.setOnClickListener {
             updateSelectedPill(it)
 
-            viewBinding.contentRecycler.adapter = highlightAdapter
+            val highlightList : List<highlightInfo> = viewModel.uiState.value.highlightList
+            viewBinding.contentRecycler.adapter = highlightAdapter(highlightList)
         }
 
     }
