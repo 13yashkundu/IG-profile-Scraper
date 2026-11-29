@@ -1,24 +1,32 @@
 package com.example.scraper
 
-import kotlin.time.Duration
-
 data class postInfo(
-    val results : List<items>
+    val result: ResultData? = null
+)
+
+data class ResultData(
+    val items: List<items>? = emptyList()
 )
 
 data class items(
-    val type : String,
-    val media : List<media>
+    val id: String? = "",
+    val type: String? = "",
+    val media: List<media>? = emptyList()
 )
 
 data class media(
-    val url : String,
-    val duration: Double,
-    val hasAudio : Boolean,
-    val audio: audio
+    val url: String? = "",
+    val thumbnailUrl: String? = "",
+    val width: Int? = 0,
+    val height: Int? = 0,
+    val duration: Double? = 0.0,
+    val hasAudio: Boolean? = false,
+    val audio: audio? = null
 )
 
 data class audio(
-    val url: String,
-    val bitrate: Int
+    val url: String? = "",
+    val bitrate: Int? = 0,
+    val codec: String? = "",
+    val size: Long? = 0L
 )
