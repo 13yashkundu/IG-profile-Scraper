@@ -24,7 +24,8 @@ data class media(
     val audio: audio? = null,
     val caption : String? = " ",
     val takenAt : Long = 0L,
-    val commentCount : Int
+    val commentCount : Int,
+    val likeCount : Int?
 
 )
 

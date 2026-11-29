@@ -28,7 +28,29 @@ class postsAdapter (val postsList : List<items>) : RecyclerView.Adapter<postsAda
             .load(thumbnailUrl)
             .error(R.drawable.ic_spy_hat_glasses)
             .into(holder.view.imgPostGridThumbnail)
+
+        holder.view.tvPostLikes.text = currentItem.media?.firstOrNull()?.likeCount.toString()
+
+
+            holder.view.imgPostTypeBadge.apply {
+                when (currentItem.type){
+                    "video" -> {
+                        setImageResource(R.drawable.ic_play)
+                    }
+                    "image" ->{
+                        setImageResource(R.drawable.ic_carousel)
+                    }
+                    else -> {
+                        visibility = View.GONE
+                    }
+            }
+        }
+
+
     }
 
+    override fun getItemCount(): Int {
+        return postsList.size
+    }
 
 }
