@@ -61,7 +61,7 @@ class Response_screen : Fragment() {
 
         viewBinding.cardPosts.setOnClickListener {
             updateSelectedPill(it)
-            viewModel.selectCategory(CategoryType.POSTS)
+            viewModel.selectedCategory(CategoryType.POSTS)
         }
 
         viewBinding.cardReels.setOnClickListener {

@@ -5,6 +5,9 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+enum class CategoryType {
+    PROFILE, STORIES, POSTS, REELS, HIGHLIGHTS
+}
 
 data class HomeUiState(
     val profileInfo : profileInfo? = null,
