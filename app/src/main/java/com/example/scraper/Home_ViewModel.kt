@@ -10,6 +10,7 @@ data class HomeUiState(
     val profileInfo : profileInfo? = null,
     val isSearching : Boolean = false,
     val errMsg : String = "",
+    val selectedCategory: CategoryType = CategoryType.PROFILE,
     val postList : List<items> = emptyList(),
     val stroyList : List<StoryItem> = emptyList(),
     val highlightList : List<highlightInfo> = emptyList()
@@ -30,7 +31,7 @@ class Home_ViewModel : ViewModel() {
                 _uiState.value = _uiState.value.copy(errMsg = "Please enter a valid username")
                 return@launch
             }
-            repository.getProfile(apiKey ,userName)
+            repository.getProfile(userName)
         }
     }
 

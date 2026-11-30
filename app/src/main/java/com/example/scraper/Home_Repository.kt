@@ -4,9 +4,18 @@ import com.google.gson.JsonObject
 import retrofit2.Response
 
 class Home_Repository {
-    suspend fun getProfile(apiKey : String ,username : String) : Response<JsonObject>{
+    suspend fun getProfile(username : String) : Response<JsonObject>{
         return ClientAPI.instagramAPI.getProfile(
-            authorization = "Bearer $apiKey",
+            userRequest(username))
+    }
+
+    suspend fun getStories(username: String) : Response<JsonObject>{
+        return ClientAPI.instagramAPI.getStories(
+            userRequest(username))
+    }
+
+    suspend fun getPosts(username: String): Response<JsonObject>{
+        return ClientAPI.instagramAPI.getPosts(
             userRequest(username))
     }
 }

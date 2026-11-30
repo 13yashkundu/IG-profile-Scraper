@@ -39,6 +39,16 @@ class Response_screen : Fragment() {
             viewModel.uiState.collect { state ->
                 val username = state.profileInfo?.username ?: " "
                 setProfileHeader(state.profileInfo)
+
+                when (state.selectedCategory) {
+                    CategoryType.POSTS -> {
+                        viewBinding.contentRecycler.adapter = postsAdapter(state.postList)
+                    }
+                    CategoryType.STORIES -> {
+                        viewBinding.contentRecycler.adapter = storyAdapter(state.stroyList)
+                    }
+                    else -> {}
+                }
             }
         }
 
@@ -51,8 +61,7 @@ class Response_screen : Fragment() {
 
         viewBinding.cardPosts.setOnClickListener {
             updateSelectedPill(it)
-            val postList : List<items> = viewModel.uiState.value.postList
-            viewBinding.contentRecycler.adapter = postsAdapter(postList)
+            viewModel.selectCategory(CategoryType.POSTS)
         }
 
         viewBinding.cardReels.setOnClickListener {

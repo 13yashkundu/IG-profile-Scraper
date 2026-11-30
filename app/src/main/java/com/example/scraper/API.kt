@@ -19,13 +19,13 @@ interface API {
 
     suspend fun getPosts(
         @Body response: userRequest
-    )
+    ): Response<JsonObject>
 
     suspend fun getStories(
         @Body response: userRequest
-    )
+    ): Response<JsonObject>
 
     suspend fun getHighlights(
         @Body response: userRequest
-    )
+    ): Response<JsonObject>
 }
