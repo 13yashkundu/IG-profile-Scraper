@@ -12,12 +12,20 @@ data class userRequest(
 )
 
 interface API {
-    @Headers("Content-Type\": \"application/json")
     @POST("instagram-scraper/userInfo")
     suspend fun getProfile(
-        @Header("Authorization") authorization : String,
         @Body response : userRequest
     ): Response<JsonObject>
 
-    suspend fun getPosts()
+    suspend fun getPosts(
+        @Body response: userRequest
+    )
+
+    suspend fun getStories(
+        @Body response: userRequest
+    )
+
+    suspend fun getHighlights(
+        @Body response: userRequest
+    )
 }
