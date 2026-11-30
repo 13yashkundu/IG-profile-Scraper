@@ -18,4 +18,6 @@ interface API {
         @Header("Authorization") authorization : String,
         @Body response : userRequest
     ): Response<JsonObject>
+
+    suspend fun getPosts()
 }
