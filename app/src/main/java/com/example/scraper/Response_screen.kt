@@ -35,6 +35,7 @@ class Response_screen : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.uiState.collect { state ->
                 val username = state.profileInfo?.username ?: " "
@@ -55,13 +56,15 @@ class Response_screen : Fragment() {
         viewBinding.cardStories.setOnClickListener {
             updateSelectedPill(viewBinding.cardStories)
 
-            val storyList : List<StoryItem> = viewModel.uiState.value.stroyList
-            viewBinding.contentRecycler.adapter = storyAdapter(storyList)
+            viewModel.selectCategory(CategoryType.STORIES)
+            viewModel.getStories()
         }
 
         viewBinding.cardPosts.setOnClickListener {
             updateSelectedPill(it)
-            viewModel.selectedCategory(CategoryType.POSTS)
+            viewModel.selectCategory(CategoryType.POSTS)
+
+            viewModel.getPosts()
         }
 
         viewBinding.cardReels.setOnClickListener {

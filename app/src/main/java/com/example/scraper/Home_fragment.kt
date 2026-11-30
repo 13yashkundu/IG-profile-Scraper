@@ -57,7 +57,7 @@ class Home_fragment : Fragment() {
                 binding.searchInput.error = "Enter a username"
                 return@setOnClickListener
             }
-            viewModel.getProfile(BuildConfig.API_Token, cleanUsername)
+            viewModel.getProfile(cleanUsername)
 
         }
     }

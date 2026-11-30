@@ -25,17 +25,41 @@ class Home_ViewModel : ViewModel() {
 
     val repository : Home_Repository = Home_Repository()
 
-    fun getProfile(apiKey : String , userName : String){
+    var activeUser : String = " "
+    fun selectCategory(category: CategoryType) {
+        _uiState.value = _uiState.value.copy(selectedCategory = category)
+    }
+
+    fun getProfile(userName : String){
 
         viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(
+                isSearching = true
+            )
             val cleanUsername = userName.trim().replace("@", "")
-
+            activeUser = cleanUsername
             if (cleanUsername.isEmpty()) {
                 _uiState.value = _uiState.value.copy(errMsg = "Please enter a valid username")
                 return@launch
             }
             repository.getProfile(userName)
+            _uiState.value = _uiState.value.copy(
+                isSearching = false
+            )
         }
     }
+
+    fun getPosts(){
+        viewModelScope.launch {
+            repository.getPosts(activeUser)
+        }
+    }
+
+    fun getStories(){
+        viewModelScope.launch {
+            repository.getStories(activeUser)
+        }
+    }
+
 
 }
