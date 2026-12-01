@@ -32,7 +32,10 @@ class Home_ViewModel : ViewModel() {
 
     fun getProfile(userName : String){
 
-        viewModelScope.launch {
+        viewModelScope.launch { _uiState.value = _uiState.value.copy(
+            isSearching = true,
+            errMsg = ""
+        )
 
             val cleanUsername = userName.trim().replace("@", "")
             activeUser = cleanUsername
@@ -48,7 +51,7 @@ class Home_ViewModel : ViewModel() {
 
                 val response = repository.getProfile(userName)
 
-                if (response != null){
+                if (response.isSuccessful && response.body() != null){
                     val scrapedProfile = response.body()
 
                     _uiState.value = _uiState.value.copy(
@@ -56,8 +59,17 @@ class Home_ViewModel : ViewModel() {
                         profileInfo = scrapedProfile
                     )
                 }
+                else{
+                    _uiState.value = _uiState.value.copy(
+                        isSearching = false,
+                        errMsg = "API Error ${response.code()}: ${response.message()}"
+                    )
+                }
             }catch (ex : Exception){
-
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Network Error: ${ex.localizedMessage}"
+                )
             }
         }
     }
