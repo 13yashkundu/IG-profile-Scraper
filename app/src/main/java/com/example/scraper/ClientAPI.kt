@@ -20,6 +20,7 @@ object ClientAPI {
 
     val retrofit = Retrofit.Builder()
         .baseUrl(url)
+        .client(okHttp)
         .addConverterFactory(GsonConverterFactory.create())
         .build()
 

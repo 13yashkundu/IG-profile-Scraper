@@ -54,6 +54,7 @@ class Home_ViewModel : ViewModel() {
                 if (response.isSuccessful && response.body() != null){
                     val scrapedProfile = response.body()
 
+
                     _uiState.value = _uiState.value.copy(
                         isSearching = false,
                         profileInfo = scrapedProfile
