@@ -16,7 +16,7 @@ object ClientAPI {
         }
         .build()
 
-    private val url = "https://scraperapi.to/scrape/instagram-scraper/"
+    private val url = "https://scraperapi.to/scrape/"
 
     val retrofit = Retrofit.Builder()
         .baseUrl(url)

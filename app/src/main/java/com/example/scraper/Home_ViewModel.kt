@@ -33,19 +33,32 @@ class Home_ViewModel : ViewModel() {
     fun getProfile(userName : String){
 
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(
-                isSearching = true
-            )
+
             val cleanUsername = userName.trim().replace("@", "")
             activeUser = cleanUsername
+
             if (cleanUsername.isEmpty()) {
-                _uiState.value = _uiState.value.copy(errMsg = "Please enter a valid username")
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Please enter a valid username"
+                )
                 return@launch
             }
-            repository.getProfile(userName)
-            _uiState.value = _uiState.value.copy(
-                isSearching = false
-            )
+            try {
+
+                val response = repository.getProfile(userName)
+
+                if (response != null){
+                    val scrapedProfile = response.body()
+
+                    _uiState.value = _uiState.value.copy(
+                        isSearching = false,
+                        profileInfo = scrapedProfile
+                    )
+                }
+            }catch (ex : Exception){
+
+            }
         }
     }
 
