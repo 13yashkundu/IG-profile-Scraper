@@ -55,28 +55,24 @@ class Home_ViewModel : ViewModel() {
 
                 android.util.Log.d("NAV_DEBUG", "code=${response.code()} isSuccessful=${response.isSuccessful} body=${response.body()}")
 
-                if (response.isSuccessful) {
-                    val scrapedProfile = response.body()?.result
+                val scrapedProfile = response.body()?.result
+                if (response.isSuccessful && scrapedProfile != null) {
 
-                    if (scrapedProfile != null && !scrapedProfile.username.isNullOrBlank()) {
                         _uiState.value = _uiState.value.copy(
                             isSearching = false,
                             profileInfo = scrapedProfile,
                             shouldNavigate = true
                         )
+                }else {
+                    val errorMsg = when {
+                        response.code() == 404 -> "Username @$cleanUsername not found"
+                        response.isSuccessful -> "Could not load profile data"
+                        else -> "API Error ${response.code()}: ${response.message()}"
                     }
-                    else{
-                        _uiState.value = _uiState.value.copy(
-                            isSearching = false,
-                            errMsg = "Username ${cleanUsername} not found",
-                            shouldNavigate = false
-                        )
-                    }
-                }
-                else{
                     _uiState.value = _uiState.value.copy(
                         isSearching = false,
-                        errMsg = "API Error ${response.code()}: ${response.message()}"
+                        shouldNavigate = false,
+                        errMsg = errorMsg
                     )
                 }
             }catch (ex : Exception){
