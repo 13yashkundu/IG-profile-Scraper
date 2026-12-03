@@ -17,14 +17,17 @@ interface API {
         @Body response : userRequest
     ): Response<profileInfo>
 
+    @POST("instagram-scraper/posts")
     suspend fun getPosts(
         @Body response: userRequest
     ): Response<postInfo>
 
+    @POST("instagram-scraper/stories")
     suspend fun getStories(
         @Body response: userRequest
     ): Response<storiesInfo>
 
+    @POST("instagram-scraper/posts")
     suspend fun getHighlights(
         @Body response: userRequest
     ): Response<highlightInfo>

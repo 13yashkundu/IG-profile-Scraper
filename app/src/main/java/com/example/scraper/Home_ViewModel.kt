@@ -16,6 +16,7 @@ data class HomeUiState(
     val selectedCategory: CategoryType = CategoryType.PROFILE,
     val postList : List<items> = emptyList(),
     val stroyList : List<StoryItem> = emptyList(),
+    val shouldNavigate : Boolean = false,
     val highlightList : List<highlightInfo> = emptyList()
 )
 
@@ -49,15 +50,16 @@ class Home_ViewModel : ViewModel() {
             }
             try {
 
-                val response = repository.getProfile(userName)
+                val response = repository.getProfile(cleanUsername)
 
-                if (response.isSuccessful && response.body() != null){
+                if (response.isSuccessful ){
                     val scrapedProfile = response.body()
 
 
                     _uiState.value = _uiState.value.copy(
                         isSearching = false,
-                        profileInfo = scrapedProfile
+                        profileInfo = scrapedProfile,
+                        shouldNavigate = true
                     )
                 }
                 else{
@@ -73,6 +75,10 @@ class Home_ViewModel : ViewModel() {
                 )
             }
         }
+    }
+
+    fun onNavigated(){
+        _uiState.value = _uiState.value.copy(shouldNavigate = false)
     }
 
     fun getPosts(){

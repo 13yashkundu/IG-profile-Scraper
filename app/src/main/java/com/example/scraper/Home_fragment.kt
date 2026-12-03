@@ -39,7 +39,8 @@ class Home_fragment : Fragment() {
                     Toast.makeText(requireContext(), state.errMsg, Toast.LENGTH_SHORT).show()
                 }
 
-                if (state.profileInfo != null){
+                if (state.shouldNavigate){
+                    viewModel.onNavigated()
                     parentFragmentManager.beginTransaction()
                         .replace(R.id.fragment_container, Response_screen())
                         .addToBackStack(null)
