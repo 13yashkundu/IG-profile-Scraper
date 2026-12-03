@@ -15,7 +15,7 @@ interface API {
     @POST("instagram-scraper/userInfo")
     suspend fun getProfile(
         @Body response : userRequest
-    ): Response<profileInfo>
+    ): Response<ProfileResponse>
 
     @POST("instagram-scraper/posts")
     suspend fun getPosts(

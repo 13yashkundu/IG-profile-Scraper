@@ -55,15 +55,23 @@ class Home_ViewModel : ViewModel() {
 
                 android.util.Log.d("NAV_DEBUG", "code=${response.code()} isSuccessful=${response.isSuccessful} body=${response.body()}")
 
-                if (response.isSuccessful ){
-                    val scrapedProfile = response.body()
+                if (response.isSuccessful) {
+                    val scrapedProfile = response.body()?.result
 
-
-                    _uiState.value = _uiState.value.copy(
-                        isSearching = false,
-                        profileInfo = scrapedProfile,
-                        shouldNavigate = true
-                    )
+                    if (scrapedProfile != null && !scrapedProfile.username.isNullOrBlank()) {
+                        _uiState.value = _uiState.value.copy(
+                            isSearching = false,
+                            profileInfo = scrapedProfile,
+                            shouldNavigate = true
+                        )
+                    }
+                    else{
+                        _uiState.value = _uiState.value.copy(
+                            isSearching = false,
+                            errMsg = "Username ${cleanUsername} not found",
+                            shouldNavigate = false
+                        )
+                    }
                 }
                 else{
                     _uiState.value = _uiState.value.copy(

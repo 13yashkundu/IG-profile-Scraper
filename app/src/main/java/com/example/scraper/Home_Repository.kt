@@ -4,7 +4,7 @@ import com.google.gson.JsonObject
 import retrofit2.Response
 
 class Home_Repository {
-    suspend fun getProfile(username : String) : Response<profileInfo>{
+    suspend fun getProfile(username : String) : Response<ProfileResponse>{
         return ClientAPI.instagramAPI.getProfile(
             userRequest(username))
     }
