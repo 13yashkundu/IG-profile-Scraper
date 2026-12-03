@@ -1,5 +1,6 @@
 package com.example.scraper
 
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -51,6 +52,8 @@ class Home_ViewModel : ViewModel() {
             try {
 
                 val response = repository.getProfile(cleanUsername)
+
+                android.util.Log.d("NAV_DEBUG", "code=${response.code()} isSuccessful=${response.isSuccessful} body=${response.body()}")
 
                 if (response.isSuccessful ){
                     val scrapedProfile = response.body()

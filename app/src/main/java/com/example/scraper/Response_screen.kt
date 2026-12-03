@@ -53,6 +53,16 @@ class Response_screen : Fragment() {
             }
         }
 
+        viewBinding.btnBack.setOnClickListener {
+            if (parentFragmentManager.backStackEntryCount > 0) {
+                parentFragmentManager.popBackStack()
+            } else {
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, Home_fragment())
+                    .commit()
+            }
+        }
+
         viewBinding.cardStories.setOnClickListener {
             updateSelectedPill(viewBinding.cardStories)
 

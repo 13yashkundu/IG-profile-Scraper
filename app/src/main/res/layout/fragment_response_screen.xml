@@ -23,14 +23,14 @@
             <!-- Top Navigation Bar -->
             <ImageView
                 android:id="@+id/btn_back"
-                android:layout_width="32dp"
-                android:layout_height="32dp"
-                android:layout_marginStart="20dp"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_marginStart="8dp"
                 android:background="?android:attr/selectableItemBackgroundBorderless"
                 android:clickable="true"
                 android:contentDescription="Back"
                 android:focusable="true"
-                android:padding="4dp"
+                android:padding="10dp"
                 android:src="@drawable/ic_back_arrow"
                 app:layout_constraintBottom_toBottomOf="@+id/tv_header_username"
                 app:layout_constraintStart_toStartOf="parent"

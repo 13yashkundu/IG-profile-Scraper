@@ -41,6 +41,7 @@ class Home_fragment : Fragment() {
 
                 if (state.shouldNavigate){
                     viewModel.onNavigated()
+                    android.util.Log.d("NAV_DEBUG", "Navigating! shouldNavigate=${state.shouldNavigate}, profile=${state.profileInfo}")
                     parentFragmentManager.beginTransaction()
                         .replace(R.id.fragment_container, Response_screen())
                         .addToBackStack(null)
