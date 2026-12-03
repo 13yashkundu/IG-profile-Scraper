@@ -44,8 +44,10 @@ class Response_screen : Fragment() {
                 when (state.selectedCategory) {
                     CategoryType.POSTS -> {
                         viewBinding.contentRecycler.adapter = postsAdapter(state.postList) { selectedPost ->
-                            val postUrl = selectedPost.media?.firstOrNull()?.url
-
+                            parentFragmentManager.beginTransaction()
+                                .replace(R.id.fragment_container, PostDetailFragment(selectedPost))
+                                .addToBackStack(null)
+                                .commit()
                         }
                     }
                     CategoryType.STORIES -> {

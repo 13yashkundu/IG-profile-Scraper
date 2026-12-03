@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/bg_premium_dark_gradient"
-    tools:context=".Response_screen">
+    tools:context=".PostDetailFragment">
 
     <!-- Top Navigation & Header Bar -->
     <androidx.constraintlayout.widget.ConstraintLayout
@@ -36,7 +36,7 @@
             app:tint="@color/white" />
 
         <com.google.android.material.imageview.ShapeableImageView
-            android:id="@+id/iv_author_avatar"
+            android:id="@+id/avatar"
             android:layout_width="38dp"
             android:layout_height="38dp"
             android:layout_marginStart="4dp"
@@ -52,7 +52,7 @@
             app:strokeWidth="1.5dp" />
 
         <TextView
-            android:id="@+id/tv_author_username"
+            android:id="@+id/username"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
@@ -65,7 +65,7 @@
             android:textSize="18sp"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toEndOf="@id/iv_author_avatar"
+            app:layout_constraintStart_toEndOf="@id/avatar"
             app:layout_constraintTop_toTopOf="parent"
             tools:text="instagram" />
 
@@ -106,7 +106,7 @@
                 android:background="@color/card_bg_dark">
 
                 <ImageView
-                    android:id="@+id/iv_post_media"
+                    android:id="@+id/post_image"
                     android:layout_width="0dp"
                     android:layout_height="0dp"
                     android:contentDescription="Post Media"
@@ -119,17 +119,17 @@
 
                 <!-- Video Play Overlay Icon -->
                 <FrameLayout
-                    android:id="@+id/btn_play_video"
+                    android:id="@+id/btn_play"
                     android:layout_width="60dp"
                     android:layout_height="60dp"
                     android:background="@drawable/bg_purple_accent_gradient"
                     android:clickable="true"
                     android:focusable="true"
                     android:visibility="gone"
-                    app:layout_constraintBottom_toBottomOf="@id/iv_post_media"
-                    app:layout_constraintEnd_toEndOf="@id/iv_post_media"
-                    app:layout_constraintStart_toStartOf="@id/iv_post_media"
-                    app:layout_constraintTop_toTopOf="@id/iv_post_media">
+                    app:layout_constraintBottom_toBottomOf="@id/post_image"
+                    app:layout_constraintEnd_toEndOf="@id/post_image"
+                    app:layout_constraintStart_toStartOf="@id/post_image"
+                    app:layout_constraintTop_toTopOf="@id/post_image">
 
                     <ImageView
                         android:layout_width="30dp"
@@ -167,7 +167,7 @@
                         app:tint="@color/accent_purple_bright" />
 
                     <TextView
-                        android:id="@+id/tv_likes_count"
+                        android:id="@+id/likes_count"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
@@ -193,7 +193,7 @@
                         app:tint="@color/text_secondary" />
 
                     <TextView
-                        android:id="@+id/tv_comments_count"
+                        android:id="@+id/comments_count"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginStart="6dp"
@@ -210,7 +210,7 @@
 
                 <!-- Download Media Action Pill Button -->
                 <LinearLayout
-                    android:id="@+id/btn_download_media"
+                    android:id="@+id/btn_download"
                     android:layout_width="wrap_content"
                     android:layout_height="42dp"
                     android:background="@drawable/bg_purple_accent_gradient"
@@ -261,7 +261,7 @@
                     android:textSize="11sp" />
 
                 <TextView
-                    android:id="@+id/tv_caption"
+                    android:id="@+id/caption"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"
