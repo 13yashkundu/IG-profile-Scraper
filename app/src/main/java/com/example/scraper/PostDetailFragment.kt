@@ -1,5 +1,7 @@
 package com.example.scraper
 
+import android.media.AudioAttributes
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -13,6 +15,7 @@ import com.bumptech.glide.Glide
 class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
 
     private val viewModel: Home_ViewModel by activityViewModels()
+    private var mediaPlayer: MediaPlayer? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -46,11 +49,13 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
                 .into(avatarView)
         }
 
-        // 3. Post Image & Video Overlay
+        // 3. Post Image & Video/Audio Setup
         val firstMedia = selectedPost?.media?.firstOrNull()
         val postUrl = firstMedia?.thumbnailUrl ?: firstMedia?.url ?: ""
-        val postImage = view.findViewById<ImageView>(R.id.post_image)
+        val audioUrl = firstMedia?.audio?.url ?: firstMedia?.url ?: ""
+        val isVideo = selectedPost?.type?.lowercase() == "video" || firstMedia?.hasAudio == true
 
+        val postImage = view.findViewById<ImageView>(R.id.post_image)
         if (postImage != null) {
             Glide.with(this)
                 .load(postUrl)
@@ -59,26 +64,66 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
                 .into(postImage)
         }
 
+        // 4. Video/Audio Play Button Listener
         val btnPlay = view.findViewById<View>(R.id.btn_play)
-        if (selectedPost?.type?.lowercase() == "video") {
+        if (isVideo && audioUrl.isNotEmpty()) {
             btnPlay?.visibility = View.VISIBLE
+            btnPlay?.setOnClickListener {
+                playSound(audioUrl)
+            }
         } else {
             btnPlay?.visibility = View.GONE
         }
 
-        // 4. Metrics (Likes & Comments)
+        // 5. Metrics (Likes & Comments)
         val likes = firstMedia?.likeCount ?: 0
         val comments = firstMedia?.commentCount ?: 0
         view.findViewById<TextView>(R.id.likes_count)?.text = if (likes > 0) likes.toString() else "0"
         view.findViewById<TextView>(R.id.comments_count)?.text = if (comments > 0) comments.toString() else "0"
 
-        // 5. Caption
+        // 6. Caption
         val captionText = firstMedia?.caption ?: ""
         view.findViewById<TextView>(R.id.caption)?.text = captionText.ifEmpty { "No caption" }
 
-        // 6. Download Button
+        // 7. Download Button
         view.findViewById<View>(R.id.btn_download)?.setOnClickListener {
             // Handle media download action
         }
+    }
+
+    private fun playSound(audioUrl: String) {
+        try {
+            if (mediaPlayer?.isPlaying == true) {
+                mediaPlayer?.pause()
+                return
+            }
+
+            if (mediaPlayer != null) {
+                mediaPlayer?.start()
+                return
+            }
+
+            mediaPlayer = MediaPlayer().apply {
+                setAudioAttributes(
+                    AudioAttributes.Builder()
+                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
+                        .setUsage(AudioAttributes.USAGE_MEDIA)
+                        .build()
+                )
+                setDataSource(audioUrl)
+                prepareAsync()
+                setOnPreparedListener { mp ->
+                    mp.start()
+                }
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        mediaPlayer?.release()
+        mediaPlayer = null
     }
 }
