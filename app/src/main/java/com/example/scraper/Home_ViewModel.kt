@@ -122,7 +122,34 @@ class Home_ViewModel : ViewModel() {
 
     fun getPosts(){
         viewModelScope.launch {
-            repository.getPosts(activeUser)
+            _uiState.value = _uiState.value.copy(
+                isSearching = true
+            )
+
+            try {
+
+            val response = repository.getPosts(activeUser)
+            if (response.isSuccessful) {
+                val postList = response.body()?.result?.items ?: emptyList()
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    postList = postList
+                )
+            } else {
+                val rawError = response.errorBody()?.string()
+                val httpMessage = parseHttpError(response.code(), rawError)
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = httpMessage
+                )
+            }
+
+        }catch (ex : Exception){
+            _uiState.value = _uiState.value.copy(
+                isSearching = false,
+                errMsg = parseNetworkException(ex)
+            )
+        }
         }
     }
 
