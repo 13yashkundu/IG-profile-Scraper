@@ -50,10 +50,19 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
         }
 
         // 3. Post Image & Video/Audio Setup
+
         val firstMedia = selectedPost?.media?.firstOrNull()
-        val postUrl = firstMedia?.thumbnailUrl ?: firstMedia?.url ?: ""
-        val audioUrl = firstMedia?.audio?.url ?: firstMedia?.url ?: ""
         val isVideo = selectedPost?.type?.lowercase() == "video" || firstMedia?.hasAudio == true
+
+        val postUrl = if (isVideo) {
+            firstMedia?.thumbnailUrl?.ifBlank { firstMedia.url } ?: ""
+        } else {
+            firstMedia?.url?.ifBlank { firstMedia.thumbnailUrl } ?: firstMedia?.thumbnailUrl ?: ""
+        }
+
+        val audioUrl = firstMedia?.audio?.url?.ifBlank { firstMedia.url } ?: firstMedia?.url ?: ""
+
+        android.util.Log.d("POST_DETAIL", "type=${selectedPost?.type}, postUrl=$postUrl")
 
         val postImage = view.findViewById<ImageView>(R.id.post_image)
         if (postImage != null) {
