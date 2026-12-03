@@ -6,6 +6,9 @@ import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import java.io.IOException
+import java.net.SocketTimeoutException
+import java.net.UnknownHostException
 enum class CategoryType {
     PROFILE, STORIES, POSTS, REELS, HIGHLIGHTS
 }
@@ -21,6 +24,35 @@ data class HomeUiState(
     val highlightList : List<highlightInfo> = emptyList()
 )
 
+
+
+private fun parseNetworkException(ex: Throwable): String {
+    return when (ex) {
+        is UnknownHostException -> "No internet connection. Please check your network."
+        is SocketTimeoutException -> "Request timed out. Server took too long to respond."
+        is IOException -> "Network error occurred. Please try again."
+        else -> ex.localizedMessage ?: "An unexpected error occurred"
+    }
+}
+
+private fun parseHttpError(statusCode: Int, rawErrorBody: String?): String {
+    val errorText = rawErrorBody?.lowercase() ?: ""
+    return when {
+        statusCode == 403 || statusCode == 401 || errorText.contains("private") -> {
+            "This account is private. Cannot scrape details."
+        }
+        statusCode == 404 || errorText.contains("not found") -> {
+            "User profile not found."
+        }
+        statusCode == 429 -> {
+            "Rate limit exceeded. Please wait a moment and try again."
+        }
+        statusCode >= 500 -> {
+            "Server error ($statusCode). Please try again later."
+        }
+        else -> "API Error $statusCode: ${rawErrorBody ?: "Unknown error"}"
+    }
+}
 class Home_ViewModel : ViewModel() {
     val _uiState = MutableStateFlow(HomeUiState())
     val uiState = _uiState.asStateFlow()
@@ -96,7 +128,35 @@ class Home_ViewModel : ViewModel() {
 
     fun getStories(){
         viewModelScope.launch {
-            repository.getStories(activeUser)
+            _uiState.value = _uiState.value.copy(
+                isSearching = true
+            )
+
+            try {
+
+                val storyObj = repository.getStories(activeUser)
+                if (storyObj.isSuccessful) {
+                    val storyList = storyObj.body()?.result?.items ?: emptyList()
+                    _uiState.value = _uiState.value.copy(
+                        isSearching = false,
+                        stroyList = storyList
+                    )
+                }else{
+                    val rawError = storyObj.errorBody()?.string()
+                    val httpMessage = parseHttpError(storyObj.code(), rawError)
+                    _uiState.value = _uiState.value.copy(
+                        isSearching = false,
+                        errMsg = httpMessage
+                    )
+                }
+
+            }catch (ex : Exception){
+                val friendlyMessage = parseNetworkException(ex)
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = friendlyMessage
+                )
+            }
         }
     }
 

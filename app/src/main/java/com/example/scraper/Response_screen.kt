@@ -53,21 +53,12 @@ class Response_screen : Fragment() {
             }
         }
 
-        viewBinding.btnBack.setOnClickListener {
-            if (parentFragmentManager.backStackEntryCount > 0) {
-                parentFragmentManager.popBackStack()
-            } else {
-                parentFragmentManager.beginTransaction()
-                    .replace(R.id.fragment_container, Home_fragment())
-                    .commit()
-            }
-        }
-
         viewBinding.cardStories.setOnClickListener {
             updateSelectedPill(viewBinding.cardStories)
 
             viewModel.selectCategory(CategoryType.STORIES)
             viewModel.getStories()
+
         }
 
         viewBinding.cardPosts.setOnClickListener {
@@ -90,6 +81,16 @@ class Response_screen : Fragment() {
             // viewBinding.contentRecycler.adapter = highlightAdapter(highlightList)
         }
 
+
+        viewBinding.btnBack.setOnClickListener {
+            if (parentFragmentManager.backStackEntryCount > 0) {
+                parentFragmentManager.popBackStack()
+            } else {
+                parentFragmentManager.beginTransaction()
+                    .replace(R.id.fragment_container, Home_fragment())
+                    .commit()
+            }
+        }
     }
 
     private fun updateSelectedPill(selectedPill: View) {
