@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
 import com.example.scraper.databinding.ItemPostBinding
 
-class postsAdapter(val postsList: List<items>) :
+class postsAdapter(val postsList: List<items>, private val onItemClick : (items) -> Unit) :
     RecyclerView.Adapter<postsAdapter.postViewHolder>() {
 
     class postViewHolder(val view: ItemPostBinding) : RecyclerView.ViewHolder(view.root)
@@ -24,6 +24,10 @@ class postsAdapter(val postsList: List<items>) :
         val currentItem = postsList[position]
         val firstMedia = currentItem.media?.firstOrNull()
         val thumbnailUrl = firstMedia?.thumbnailUrl ?: firstMedia?.url ?: ""
+
+        holder.itemView.setOnClickListener {
+            onItemClick(currentItem)
+        }
 
         Glide.with(holder.itemView.context)
             .load(thumbnailUrl)

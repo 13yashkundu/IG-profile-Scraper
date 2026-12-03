@@ -43,7 +43,10 @@ class Response_screen : Fragment() {
 
                 when (state.selectedCategory) {
                     CategoryType.POSTS -> {
-                        viewBinding.contentRecycler.adapter = postsAdapter(state.postList)
+                        viewBinding.contentRecycler.adapter = postsAdapter(state.postList) { selectedPost ->
+                            val postUrl = selectedPost.media?.firstOrNull()?.url
+
+                        }
                     }
                     CategoryType.STORIES -> {
                         viewBinding.contentRecycler.adapter = storyAdapter(state.stroyList)
