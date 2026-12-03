@@ -289,13 +289,14 @@
     <LinearLayout
         android:id="@+id/history_container"
         android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        app:layout_constraintTop_toBottomOf="@id/boxy_cards_scroll_container"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        android:layout_marginTop="15dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="16dp"
+        android:orientation="vertical"
         android:visibility="visible"
-        android:orientation="vertical">
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/boxy_cards_scroll_container">
 
         <LinearLayout
             android:id="@+id/search_heading"
@@ -317,18 +318,34 @@
                 android:layout_height="wrap_content"
                 android:layout_marginEnd="2dp"
                 android:text="See all"
-                android:visibility="gone"
-                android:textColor="@color/accent_purple_bright" />
+                android:textColor="@color/accent_purple_bright"
+                android:visibility="gone" />
         </LinearLayout>
 
-        <!-- Empty Search View Included Below Heading -->
-        <include
-            android:id="@+id/empty_search"
-            layout="@layout/fragment_empty_search_history"
+        <!-- Remaining bottom space ko fill karne ke liye FrameLayout -->
+        <FrameLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp" />
+            android:layout_height="0dp"
+            android:layout_marginTop="12dp"
+            android:layout_weight="1"
+            android:background="@drawable/bg_dark_card"
+            android:padding="16dp">
 
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/history_recycler"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:visibility="gone" />
+
+            <!-- Empty Search View centered inside remaining area -->
+            <include
+                android:id="@+id/empty_search"
+                layout="@layout/fragment_empty_search_history"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center" />
+
+        </FrameLayout>
 
     </LinearLayout>
 

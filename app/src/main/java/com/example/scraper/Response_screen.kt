@@ -50,6 +50,35 @@ class Response_screen : Fragment() {
                     }
                     else -> {}
                 }
+
+//                when (state.selectedCategory) {
+//                    CategoryType.POSTS -> {
+//                        val hasPosts = state.postList.isNotEmpty()
+//                        viewBinding.emptyStateContainer.visibility = if (hasPosts) View.GONE else View.VISIBLE
+//                        viewBinding.contentRecycler.visibility = if (hasPosts) View.VISIBLE else View.GONE
+//                        if (hasPosts) {
+//                            viewBinding.contentRecycler.adapter = postsAdapter(state.postList)
+//                        } else {
+//                            viewBinding.tvEmptyTitle.text = "No posts found"
+//                            viewBinding.tvEmptySubtitle.text = "This account has no posts or is private"
+//                        }
+//                    }
+//                    CategoryType.STORIES -> {
+//                        val hasStories = state.stroyList.isNotEmpty()
+//                        viewBinding.emptyStateContainer.visibility = if (hasStories) View.GONE else View.VISIBLE
+//                        viewBinding.contentRecycler.visibility = if (hasStories) View.VISIBLE else View.GONE
+//                        if (hasStories) {
+//                            viewBinding.contentRecycler.adapter = storyAdapter(state.stroyList)
+//                        } else {
+//                            viewBinding.tvEmptyTitle.text = "No active stories"
+//                            viewBinding.tvEmptySubtitle.text = "No stories available for the last 24 hours"
+//                        }
+//                    }
+//                    else -> {
+//                        viewBinding.emptyStateContainer.visibility = View.VISIBLE
+//                        viewBinding.contentRecycler.visibility = View.GONE
+//                    }
+//                }
             }
         }
 
