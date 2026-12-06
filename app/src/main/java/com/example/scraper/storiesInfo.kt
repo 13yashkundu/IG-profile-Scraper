@@ -27,6 +27,8 @@ data class StoryItem(
     val duration: Double? = 0.0,
     val hasAudio: Boolean? = false,
     val audio: audio? = null,
+    val versions: List<MediaVersion>? = emptyList(),
     val takenAt: Long? = 0L,
-    val isPaidPartnership: Boolean? = false
+    val isPaidPartnership: Boolean? = false,
+    val music: MusicInfo? = null
 )

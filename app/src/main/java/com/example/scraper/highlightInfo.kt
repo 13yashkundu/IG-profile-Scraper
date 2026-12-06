@@ -5,7 +5,12 @@ data class highlightInfo(
 )
 
 data class HighlightListResult(
-    val items: List<HighlightListItem>? = emptyList()
+    val items: List<HighlightListItem>? = emptyList(),
+    val pageInfo: PageInfo? = null
+)
+
+data class PageInfo(
+    val hasNextPage: Boolean? = false
 )
 
 data class HighlightListItem(
