@@ -22,6 +22,7 @@ import androidx.media3.common.util.UnstableApi
 import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.ui.PlayerView
 class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
 
     private val viewModel: Home_ViewModel by activityViewModels()
@@ -63,36 +64,43 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
 
         val firstMedia = selectedPost?.media?.firstOrNull()
         val mediaItems = selectedPost
-        val isVideo = selectedPost?.type?.lowercase() == "video" || firstMedia?.hasAudio == true
+        val isVideo = selectedPost?.type?.lowercase() == "video" ||
+                firstMedia?.hasAudio == true ||
+                (firstMedia?.duration ?: 0.0) > 0.0
 
-        val postUrl = if (isVideo) {
+        val videoUrl = firstMedia?.url ?: ""
+
+        val postImage = view.findViewById<ImageView>(R.id.post_image)
+        val playerView = view.findViewById<PlayerView>(R.id.player_view)
+        val btnPlay = view.findViewById<View>(R.id.btn_play)
+
+// Thumbnail image load
+        val thumbnailUrl = if (isVideo) {
             firstMedia?.thumbnailUrl?.ifBlank { firstMedia.url } ?: ""
         } else {
             firstMedia?.url?.ifBlank { firstMedia.thumbnailUrl } ?: firstMedia?.thumbnailUrl ?: ""
         }
 
-        val audioUrl = firstMedia?.audio?.url?.ifBlank { firstMedia.url } ?: firstMedia?.url ?: ""
-
-        android.util.Log.d("POST_DETAIL", "type=${selectedPost?.type}, postUrl=$postUrl")
-
-        val postImage = view.findViewById<ImageView>(R.id.post_image)
         if (postImage != null) {
             Glide.with(this)
-                .load(postUrl)
+                .load(thumbnailUrl)
                 .placeholder(R.drawable.ic_spy_hat_glasses)
                 .error(R.drawable.ic_spy_hat_glasses)
                 .into(postImage)
         }
 
-        // 4. Video/Audio Play Button Listener
-        val btnPlay = view.findViewById<View>(R.id.btn_play)
-        if (isVideo && audioUrl.isNotEmpty()) {
+// Play button par Video + Audio dono play honge
+        if (isVideo && videoUrl.isNotBlank()) {
             btnPlay?.visibility = View.VISIBLE
             btnPlay?.setOnClickListener {
-                playSound(audioUrl)
+                btnPlay.visibility = View.GONE
+                postImage?.visibility = View.INVISIBLE // GONE mat karna, INVISIBLE se 4:5 height bani rehti hai!
+                playerView?.visibility = View.VISIBLE
+                playVideo(playerView, videoUrl)
             }
         } else {
             btnPlay?.visibility = View.GONE
+            playerView?.visibility = View.GONE
         }
 
         // 5. Metrics (Likes & Comments)
@@ -113,49 +121,39 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
     private var exoPlayer: ExoPlayer? = null
 
     @OptIn(UnstableApi::class)
-    private fun playSound(audioUrl: String) {
-        Log.d("AUDIO_DEBUG", "Playing audioUrl=$audioUrl")
+    private fun playVideo(playerView: PlayerView?, videoUrl: String) {
+        if (playerView == null || videoUrl.isBlank()) return
 
-        if (audioUrl.isBlank()) {
-            Toast.makeText(requireContext(), "No audio available", Toast.LENGTH_SHORT).show()
-            return
-        }
-
-        // Agar already created hai toh sirf Play / Pause toggle karein
-        exoPlayer?.let { player ->
-            if (player.isPlaying) {
-                player.pause()
-            } else {
-                player.play()
-            }
-            return
-        }
+        exoPlayer?.release()
 
         val audioAttributes = AudioAttributes.Builder()
             .setUsage(C.USAGE_MEDIA)
-            .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+            .setContentType(C.AUDIO_CONTENT_TYPE_MOVIE)
             .build()
 
-        // Instagram CDN ke liye User-Agent + redirects allow karna zaroori hai
         val dataSourceFactory = DefaultHttpDataSource.Factory()
             .setUserAgent("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36")
             .setAllowCrossProtocolRedirects(true)
 
-        exoPlayer = ExoPlayer.Builder(requireContext())
+        val player = ExoPlayer.Builder(requireContext())
             .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
-            .setAudioAttributes(audioAttributes, true) // true = handle audio focus
+            .setAudioAttributes(audioAttributes, true)
             .build()
-            .apply {
-                addListener(object : Player.Listener {
-                    override fun onPlayerError(error: PlaybackException) {
-                        Log.e("AUDIO_DEBUG", "Audio Error: ${error.errorCodeName} - ${error.message}", error)
-                        Toast.makeText(requireContext(), "Audio error: ${error.errorCodeName}", Toast.LENGTH_SHORT).show()
-                    }
-                })
-                setMediaItem(MediaItem.fromUri(audioUrl))
-                prepare()
-                play()
+
+        exoPlayer = player
+        playerView.player = player // <-- Isi line se video screen par dikhegi!
+
+        player.addListener(object : Player.Listener {
+            override fun onPlayerError(error: PlaybackException) {
+                Log.e("VIDEO_DEBUG", "Video Error: ${error.errorCodeName} - ${error.message}", error)
+                Toast.makeText(requireContext(), "Video error: ${error.errorCodeName}", Toast.LENGTH_SHORT).show()
             }
+        })
+
+        player.repeatMode = Player.REPEAT_MODE_ONE
+        player.setMediaItem(MediaItem.fromUri(videoUrl))
+        player.prepare()
+        player.play()
     }
 
     override fun onPause() {
