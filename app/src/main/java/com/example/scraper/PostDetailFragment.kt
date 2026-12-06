@@ -1,6 +1,5 @@
 package com.example.scraper
 
-import android.media.AudioAttributes
 import android.media.MediaPlayer
 import android.os.Bundle
 import android.view.LayoutInflater
@@ -11,7 +10,18 @@ import android.widget.TextView
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import com.bumptech.glide.Glide
-
+import android.util.Log
+import android.widget.Toast
+import androidx.annotation.OptIn
+import androidx.media3.common.AudioAttributes
+import androidx.media3.common.C
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.common.util.UnstableApi
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
 
     private val viewModel: Home_ViewModel by activityViewModels()
@@ -100,40 +110,62 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
             // Handle media download action
         }
     }
+    private var exoPlayer: ExoPlayer? = null
 
+    @OptIn(UnstableApi::class)
     private fun playSound(audioUrl: String) {
-        try {
-            if (mediaPlayer?.isPlaying == true) {
-                mediaPlayer?.pause()
-                return
-            }
+        Log.d("AUDIO_DEBUG", "Playing audioUrl=$audioUrl")
 
-            if (mediaPlayer != null) {
-                mediaPlayer?.start()
-                return
-            }
-
-            mediaPlayer = MediaPlayer().apply {
-                setAudioAttributes(
-                    AudioAttributes.Builder()
-                        .setContentType(AudioAttributes.CONTENT_TYPE_MUSIC)
-                        .setUsage(AudioAttributes.USAGE_MEDIA)
-                        .build()
-                )
-                setDataSource(audioUrl)
-                prepareAsync()
-                setOnPreparedListener { mp ->
-                    mp.start()
-                }
-            }
-        } catch (e: Exception) {
-            e.printStackTrace()
+        if (audioUrl.isBlank()) {
+            Toast.makeText(requireContext(), "No audio available", Toast.LENGTH_SHORT).show()
+            return
         }
+
+        // Agar already created hai toh sirf Play / Pause toggle karein
+        exoPlayer?.let { player ->
+            if (player.isPlaying) {
+                player.pause()
+            } else {
+                player.play()
+            }
+            return
+        }
+
+        val audioAttributes = AudioAttributes.Builder()
+            .setUsage(C.USAGE_MEDIA)
+            .setContentType(C.AUDIO_CONTENT_TYPE_MUSIC)
+            .build()
+
+        // Instagram CDN ke liye User-Agent + redirects allow karna zaroori hai
+        val dataSourceFactory = DefaultHttpDataSource.Factory()
+            .setUserAgent("Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36")
+            .setAllowCrossProtocolRedirects(true)
+
+        exoPlayer = ExoPlayer.Builder(requireContext())
+            .setMediaSourceFactory(DefaultMediaSourceFactory(dataSourceFactory))
+            .setAudioAttributes(audioAttributes, true) // true = handle audio focus
+            .build()
+            .apply {
+                addListener(object : Player.Listener {
+                    override fun onPlayerError(error: PlaybackException) {
+                        Log.e("AUDIO_DEBUG", "Audio Error: ${error.errorCodeName} - ${error.message}", error)
+                        Toast.makeText(requireContext(), "Audio error: ${error.errorCodeName}", Toast.LENGTH_SHORT).show()
+                    }
+                })
+                setMediaItem(MediaItem.fromUri(audioUrl))
+                prepare()
+                play()
+            }
+    }
+
+    override fun onPause() {
+        super.onPause()
+        exoPlayer?.pause()
     }
 
     override fun onDestroyView() {
         super.onDestroyView()
-        mediaPlayer?.release()
-        mediaPlayer = null
+        exoPlayer?.release()
+        exoPlayer = null
     }
 }
