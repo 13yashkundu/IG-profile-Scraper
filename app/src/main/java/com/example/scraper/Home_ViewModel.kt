@@ -21,7 +21,7 @@ data class HomeUiState(
     val postList : List<items> = emptyList(),
     val storiesData : StoryItems? = null,
     val shouldNavigate : Boolean = false,
-    val highlightList : List<highlightInfo> = emptyList()
+    val highlightData : highlightInfo? = null
 )
 
 
@@ -66,10 +66,16 @@ class Home_ViewModel : ViewModel() {
 
     fun getProfile(userName : String){
 
-        viewModelScope.launch { _uiState.value = _uiState.value.copy(
-            isSearching = true,
-            errMsg = ""
-        )
+        viewModelScope.launch { 
+            _uiState.value = _uiState.value.copy(
+                isSearching = true,
+                errMsg = "",
+                profileInfo = null,
+                postList = emptyList(),
+                storiesData = null,
+                highlightData = null,
+                selectedCategory = CategoryType.PROFILE
+            )
 
             val cleanUsername = userName.trim().replace("@", "")
             activeUser = cleanUsername
@@ -183,17 +189,43 @@ class Home_ViewModel : ViewModel() {
 
     fun getHighlightList() {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isSearching = true)
+            _uiState.value = _uiState.value.copy(
+                isSearching = true,
+                highlightData = null
+            )
             try {
                 val response = repository.getHighlightList(activeUser)
                 if (response.isSuccessful) {
                     val highlights = response.body()
-                    if (highlights != null) {
-                        _uiState.value = _uiState.value.copy(
-                            isSearching = false,
-                            highlightList = listOf(highlights)
-                        )
-                    }
+                    _uiState.value = _uiState.value.copy(
+                        isSearching = false,
+                        highlightData = highlights
+                    )
+                } else {
+                    val rawError = response.errorBody()?.string()
+                    _uiState.value = _uiState.value.copy(
+                        isSearching = false,
+                        errMsg = parseHttpError(response.code(), rawError)
+                    )
+                }
+            } catch (ex: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = parseNetworkException(ex)
+                )
+            }
+        }
+    }
+
+    fun getSpecificHighlight(highlightId: String, onSuccess: (List<StoryItem>) -> Unit) {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isSearching = true)
+            try {
+                val response = repository.getSpecificHighlight(highlightId)
+                if (response.isSuccessful) {
+                    _uiState.value = _uiState.value.copy(isSearching = false)
+                    val highlightStoryItems = response.body()?.result?.items ?: emptyList()
+                    onSuccess(highlightStoryItems)
                 } else {
                     val rawError = response.errorBody()?.string()
                     _uiState.value = _uiState.value.copy(
@@ -215,7 +247,7 @@ class Home_ViewModel : ViewModel() {
             profileInfo = null,
             storiesData = null,
             postList = emptyList(),
-            highlightList = emptyList()
+            highlightData = null
         )
     }
 

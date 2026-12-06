@@ -72,11 +72,7 @@ class Response_screen : Fragment() {
                         }
                     }
 
-                    CategoryType.HIGHLIGHTS ->{
-                        val highlight = state.highlightList
-                        val highlighList = highlight?.result
-                        viewBinding.contentRecycler.adapter = storyAdapter()
-                    }
+
                     else -> {}
                 }
 

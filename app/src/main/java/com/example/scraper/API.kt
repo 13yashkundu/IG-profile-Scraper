@@ -31,4 +31,9 @@ interface API {
     suspend fun getHighlights(
         @Body response: userRequest
     ): Response<highlightInfo>
+
+    @POST("instagram-scraper/highlightStories")
+    suspend fun getSpecificHighlight(
+        @Body request: userRequest
+    ): Response<specificHighlightInfo>
 }
