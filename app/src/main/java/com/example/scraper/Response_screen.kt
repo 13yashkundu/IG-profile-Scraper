@@ -51,9 +51,11 @@ class Response_screen : Fragment() {
                         }
                     }
                     CategoryType.STORIES -> {
-                        viewBinding.contentRecycler.adapter = storyCircleAdapter(state.stroyList) { selectedStory ->
+                        val storiesData = state.storiesData
+                        val storyItemsList = storiesData?.items ?: emptyList()
+                        viewBinding.contentRecycler.adapter = storyCircleAdapter(storyItemsList) { selectedStory ->
                             parentFragmentManager.beginTransaction()
-                                .replace(R.id.fragment_container, storyDetail(selectedStory))
+                                .replace(R.id.fragment_container, storyDetail(storiesData))
                                 .addToBackStack(null)
                                 .commit()
                         }
