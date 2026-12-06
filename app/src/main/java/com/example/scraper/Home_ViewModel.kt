@@ -187,5 +187,13 @@ class Home_ViewModel : ViewModel() {
         }
     }
 
+    fun clearProfileData(){
+        _uiState.value = _uiState.value.copy(
+            profileInfo = null,
+            stroyList = emptyList(),
+            postList = emptyList(),
+            highlightList = emptyList()
+        )
+    }
 
 }

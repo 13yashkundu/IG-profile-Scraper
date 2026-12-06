@@ -154,5 +154,10 @@ class Response_screen : Fragment() {
     }
 
 
+    override fun onDestroy() {
+        super.onDestroy()
+        viewModel.clearProfileData()
+        _viewBinding = null
+    }
 
 }
