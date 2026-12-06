@@ -11,6 +11,12 @@ data class ResultData(
 data class items(
     val id: String? = "",
     val type: String? = "",
+    val caption : String? = " ",
+    val takenAt : Long = 0L,
+    val commentCount : Int,
+    val likeCount : Int?,
+    val likeAndViewCountsDisabled: Boolean? = false,
+    val owner: profileInfo? = null,
     val media: List<media>? = emptyList()
 )
 
@@ -21,11 +27,7 @@ data class media(
     val height: Int? = 0,
     val duration: Double? = 0.0,
     val hasAudio: Boolean? = false,
-    val audio: audio? = null,
-    val caption : String? = " ",
-    val takenAt : Long = 0L,
-    val commentCount : Int,
-    val likeCount : Int?
+    val audio: audio? = null
 
 )
 

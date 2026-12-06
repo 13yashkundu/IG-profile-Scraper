@@ -23,6 +23,7 @@ class postsAdapter(val postsList: List<items>, private val onItemClick : (items)
     override fun onBindViewHolder(holder: postViewHolder, position: Int) {
         val currentItem = postsList[position]
         val firstMedia = currentItem.media?.firstOrNull()
+        val mediaItems = currentItem
         val thumbnailUrl = firstMedia?.thumbnailUrl ?: firstMedia?.url ?: ""
 
         holder.itemView.setOnClickListener {
@@ -35,7 +36,7 @@ class postsAdapter(val postsList: List<items>, private val onItemClick : (items)
             .error(R.drawable.ic_spy_hat_glasses)
             .into(holder.view.imgPostGridThumbnail)
 
-        val likes = firstMedia?.likeCount
+        val likes = mediaItems?.likeCount
         holder.view.tvPostLikes.text = if (likes != null && likes > 0) likes.toString() else " "
 
         holder.view.imgPostTypeBadge.apply {

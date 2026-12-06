@@ -129,6 +129,29 @@
                         app:tint="@color/white" />
                 </FrameLayout>
 
+                <!-- Mute / Unmute Button -->
+                <FrameLayout
+                    android:id="@+id/btn_mute"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_margin="12dp"
+                    android:background="@drawable/bg_dark_card"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@id/post_image"
+                    app:layout_constraintEnd_toEndOf="@id/post_image">
+
+                    <ImageView
+                        android:id="@+id/img_mute_icon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Mute or Unmute"
+                        android:src="@drawable/ic_volume_off"
+                        app:tint="@color/white" />
+                </FrameLayout>
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <!-- Likes, Comments & Download Action Row -->

@@ -52,6 +52,7 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
         // 3. Post Image & Video/Audio Setup
 
         val firstMedia = selectedPost?.media?.firstOrNull()
+        val mediaItems = selectedPost
         val isVideo = selectedPost?.type?.lowercase() == "video" || firstMedia?.hasAudio == true
 
         val postUrl = if (isVideo) {
@@ -85,13 +86,13 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
         }
 
         // 5. Metrics (Likes & Comments)
-        val likes = firstMedia?.likeCount ?: 0
-        val comments = firstMedia?.commentCount ?: 0
+        val likes = mediaItems?.likeCount ?: 0
+        val comments = mediaItems?.commentCount ?: 0
         view.findViewById<TextView>(R.id.likes_count)?.text = if (likes > 0) likes.toString() else "0"
         view.findViewById<TextView>(R.id.comments_count)?.text = if (comments > 0) comments.toString() else "0"
 
         // 6. Caption
-        val captionText = firstMedia?.caption ?: ""
+        val captionText = mediaItems?.caption ?: ""
         view.findViewById<TextView>(R.id.caption)?.text = captionText.ifEmpty { "No caption" }
 
         // 7. Download Button
