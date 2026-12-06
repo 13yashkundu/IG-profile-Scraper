@@ -11,7 +11,10 @@ import android.widget.VideoView
 import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
 
-class storyDetail(val selectedStory: StoryItems? = null) : Fragment() {
+class storyDetail(
+    val selectedStoryItem: StoryItem? = null,
+    val storiesData: StoryItems? = null
+) : Fragment() {
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -31,7 +34,7 @@ class storyDetail(val selectedStory: StoryItems? = null) : Fragment() {
         }
 
         // 2. Owner Avatar & Username
-        val owner = selectedStory?.owner
+        val owner = storiesData?.owner
         val avatarView = view.findViewById<ImageView>(R.id.img_story_avatar)
         if (avatarView != null) {
             Glide.with(this)
@@ -43,17 +46,17 @@ class storyDetail(val selectedStory: StoryItems? = null) : Fragment() {
 
         view.findViewById<TextView>(R.id.tv_story_username)?.text = owner?.username ?: ""
 
-        // 3. Story Media Item & Time Ago Formatting
-        val firstItem = selectedStory?.items?.firstOrNull()
-        val timeAgoText = formatTimeAgo(firstItem?.takenAt)
+        // 3. Display the exact clicked story item
+        val storyToDisplay = selectedStoryItem ?: storiesData?.items?.firstOrNull()
+        val timeAgoText = formatTimeAgo(storyToDisplay?.takenAt)
         view.findViewById<TextView>(R.id.tv_story_time)?.text = timeAgoText
 
         // 4. Handle Media (Image vs Video)
-        val mediaUrl = firstItem?.url ?: firstItem?.thumbnailUrl ?: ""
+        val mediaUrl = storyToDisplay?.url ?: storyToDisplay?.thumbnailUrl ?: ""
         val imageView = view.findViewById<ImageView>(R.id.story_image_view)
         val videoView = view.findViewById<VideoView>(R.id.story_video_view)
 
-        if (firstItem?.type?.lowercase() == "video") {
+        if (storyToDisplay?.type?.lowercase() == "video") {
             imageView?.visibility = View.GONE
             videoView?.visibility = View.VISIBLE
             if (mediaUrl.isNotEmpty()) {
@@ -76,9 +79,6 @@ class storyDetail(val selectedStory: StoryItems? = null) : Fragment() {
         }
     }
 
-    /**
-     * Converts milliseconds / seconds timestamp into human-readable "2h ago", "15m ago", "1d ago"
-     */
     private fun formatTimeAgo(takenAt: Long?): String {
         if (takenAt == null || takenAt <= 0L) return ""
 
