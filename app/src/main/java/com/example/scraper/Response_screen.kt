@@ -50,6 +50,17 @@ class Response_screen : Fragment() {
                                 .commit()
                         }
                     }
+                    CategoryType.REELS ->{
+                        viewModel.getPosts()
+                        val reelsList = state.postList.filter{ it.type?.lowercase() == "video"}
+                        viewBinding.contentRecycler.adapter = postsAdapter(reelsList){ reels ->
+                            parentFragmentManager.beginTransaction()
+                                .replace(R.id.fragment_container, PostDetailFragment(reels))
+                                .addToBackStack(null)
+                                .commit()
+                        }
+                    }
+
                     CategoryType.STORIES -> {
                         val storiesData = state.storiesData
                         val storyItemsList = storiesData?.items ?: emptyList()
@@ -60,15 +71,11 @@ class Response_screen : Fragment() {
                                 .commit()
                         }
                     }
-                    CategoryType.REELS ->{
-                        viewModel.getPosts()
-                        val reelsList = state.postList.filter{ it.type?.lowercase() == "video"}
-                        viewBinding.contentRecycler.adapter = postsAdapter(reelsList){ reels ->
-                            parentFragmentManager.beginTransaction()
-                                .replace(R.id.fragment_container, PostDetailFragment(reels))
-                                .addToBackStack(null)
-                                .commit()
-                        }
+
+                    CategoryType.HIGHLIGHTS ->{
+                        val highlight = state.highlightList
+                        val highlighList = highlight?.result
+                        viewBinding.contentRecycler.adapter = storyAdapter()
                     }
                     else -> {}
                 }
@@ -129,8 +136,8 @@ class Response_screen : Fragment() {
         viewBinding.cardHighlights.setOnClickListener {
             updateSelectedPill(it)
 
-            // val highlightList : List<highlightInfo> = viewModel.uiState.value.highlightList
-            // viewBinding.contentRecycler.adapter = highlightAdapter(highlightList)
+             viewModel.selectCategory(CategoryType.HIGHLIGHTS)
+            viewModel.getHighlightList()
         }
 
 

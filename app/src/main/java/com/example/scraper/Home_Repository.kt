@@ -18,4 +18,8 @@ class Home_Repository {
         return ClientAPI.instagramAPI.getPosts(
             userRequest(username))
     }
+
+    suspend fun getHighlightList(username: String) : Response<highlightInfo>{
+        return ClientAPI.instagramAPI.getHighlights(userRequest(username))
+    }
 }

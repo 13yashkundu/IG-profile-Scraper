@@ -5,7 +5,11 @@ data class specificHighlightInfo(
 )
 
 data class SpecificHighlightResult(
-    val items: List<StoryItem>? = emptyList()  // 🌟 Reuses StoryItem from storiesInfo.kt!
+    val items: List<StoryItem>? = emptyList()
+)
+
+data class MediaVersion(
+    val url: String? = ""
 )
 
 data class MusicInfo(

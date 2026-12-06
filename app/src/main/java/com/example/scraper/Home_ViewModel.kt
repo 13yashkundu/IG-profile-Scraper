@@ -181,6 +181,35 @@ class Home_ViewModel : ViewModel() {
         }
     }
 
+    fun getHighlightList() {
+        viewModelScope.launch {
+            _uiState.value = _uiState.value.copy(isSearching = true)
+            try {
+                val response = repository.getHighlightList(activeUser)
+                if (response.isSuccessful) {
+                    val highlights = response.body()
+                    if (highlights != null) {
+                        _uiState.value = _uiState.value.copy(
+                            isSearching = false,
+                            highlightList = listOf(highlights)
+                        )
+                    }
+                } else {
+                    val rawError = response.errorBody()?.string()
+                    _uiState.value = _uiState.value.copy(
+                        isSearching = false,
+                        errMsg = parseHttpError(response.code(), rawError)
+                    )
+                }
+            } catch (ex: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = parseNetworkException(ex)
+                )
+            }
+        }
+    }
+
     fun clearProfileData(){
         _uiState.value = _uiState.value.copy(
             profileInfo = null,
