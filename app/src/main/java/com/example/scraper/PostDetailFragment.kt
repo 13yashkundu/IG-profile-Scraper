@@ -89,12 +89,11 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
                 .into(postImage)
         }
 
-// Play button par Video + Audio dono play honge
         if (isVideo && videoUrl.isNotBlank()) {
             btnPlay?.visibility = View.VISIBLE
-            btnPlay?.setOnClickListener {
+            playerView?.setOnClickListener {
                 btnPlay.visibility = View.GONE
-                postImage?.visibility = View.INVISIBLE // GONE mat karna, INVISIBLE se 4:5 height bani rehti hai!
+                postImage?.visibility = View.INVISIBLE
                 playerView?.visibility = View.VISIBLE
                 playVideo(playerView, videoUrl)
             }

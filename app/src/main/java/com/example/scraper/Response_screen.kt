@@ -53,6 +53,17 @@ class Response_screen : Fragment() {
                     CategoryType.STORIES -> {
                         viewBinding.contentRecycler.adapter = storyAdapter(state.stroyList)
                     }
+
+                    CategoryType.REELS ->{
+                        viewModel.getPosts()
+                        val reelsList = state.postList.filter{ it.type?.lowercase() == "video"}
+                        viewBinding.contentRecycler.adapter = postsAdapter(reelsList){ reels ->
+                            parentFragmentManager.beginTransaction()
+                                .replace(R.id.fragment_container, PostDetailFragment(reels))
+                                .addToBackStack(null)
+                                .commit()
+                        }
+                    }
                     else -> {}
                 }
 
@@ -105,7 +116,8 @@ class Response_screen : Fragment() {
         viewBinding.cardReels.setOnClickListener {
             updateSelectedPill(it)
 
-            // viewBinding.contentRecycler.adapter = reelsAdapter()
+             viewModel.selectCategory(CategoryType.REELS)
+
         }
 
         viewBinding.cardHighlights.setOnClickListener {
