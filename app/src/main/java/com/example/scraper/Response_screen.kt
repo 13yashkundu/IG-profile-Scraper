@@ -50,17 +50,6 @@ class Response_screen : Fragment() {
                                 .commit()
                         }
                     }
-                    CategoryType.REELS ->{
-                        viewModel.getPosts()
-                        val reelsList = state.postList.filter{ it.type?.lowercase() == "video"}
-                        viewBinding.contentRecycler.adapter = postsAdapter(reelsList){ reels ->
-                            parentFragmentManager.beginTransaction()
-                                .replace(R.id.fragment_container, PostDetailFragment(reels))
-                                .addToBackStack(null)
-                                .commit()
-                        }
-                    }
-
                     CategoryType.STORIES -> {
                         val storiesData = state.storiesData
                         val storyItemsList = storiesData?.items ?: emptyList()
@@ -71,8 +60,20 @@ class Response_screen : Fragment() {
                                 .commit()
                         }
                     }
-
-
+                    CategoryType.REELS ->{
+                        viewModel.getPosts()
+                        val reelsList = state.postList.filter{ it.type?.lowercase() == "video"}
+                        viewBinding.contentRecycler.adapter = postsAdapter(reelsList){ reels ->
+                            parentFragmentManager.beginTransaction()
+                                .replace(R.id.fragment_container, PostDetailFragment(reels))
+                                .addToBackStack(null)
+                                .commit()
+                        }
+                    }
+//
+//                    CategoryType.HIGHLIGHTS ->{
+//                        val highlightList = state.highlightList
+//                    }
                     else -> {}
                 }
 
