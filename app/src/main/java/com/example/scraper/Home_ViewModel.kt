@@ -19,7 +19,7 @@ data class HomeUiState(
     val errMsg : String = "",
     val selectedCategory: CategoryType = CategoryType.PROFILE,
     val postList : List<items> = emptyList(),
-    val stroyList : List<StoryItem> = emptyList(),
+    val storiesData : StoryItems? = null,
     val shouldNavigate : Boolean = false,
     val highlightList : List<highlightInfo> = emptyList()
 )
@@ -153,35 +153,29 @@ class Home_ViewModel : ViewModel() {
         }
     }
 
-    fun getStories(){
+    fun getStories() {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(
-                isSearching = true
-            )
+            _uiState.value = _uiState.value.copy(isSearching = true)
 
             try {
-
-                val storyObj = repository.getStories(activeUser)
-                if (storyObj.isSuccessful) {
-                    val storyList = storyObj.body()?.result?.items ?: emptyList()
+                val response = repository.getStories(activeUser)
+                if (response.isSuccessful) {
+                    val storyItemsObj = response.body()?.result
                     _uiState.value = _uiState.value.copy(
                         isSearching = false,
-                        stroyList = storyList
+                        storiesData = storyItemsObj
                     )
-                }else{
-                    val rawError = storyObj.errorBody()?.string()
-                    val httpMessage = parseHttpError(storyObj.code(), rawError)
+                } else {
+                    val rawError = response.errorBody()?.string()
                     _uiState.value = _uiState.value.copy(
                         isSearching = false,
-                        errMsg = httpMessage
+                        errMsg = parseHttpError(response.code(), rawError)
                     )
                 }
-
-            }catch (ex : Exception){
-                val friendlyMessage = parseNetworkException(ex)
+            } catch (ex: Exception) {
                 _uiState.value = _uiState.value.copy(
                     isSearching = false,
-                    errMsg = friendlyMessage
+                    errMsg = parseNetworkException(ex)
                 )
             }
         }
@@ -190,7 +184,7 @@ class Home_ViewModel : ViewModel() {
     fun clearProfileData(){
         _uiState.value = _uiState.value.copy(
             profileInfo = null,
-            stroyList = emptyList(),
+            storiesData = null,
             postList = emptyList(),
             highlightList = emptyList()
         )

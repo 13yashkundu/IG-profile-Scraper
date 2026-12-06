@@ -5,7 +5,17 @@ data class storiesInfo(
 )
 
 data class StoryItems(
-    val items: List<StoryItem>? = emptyList()
+    val items: List<StoryItem>? = emptyList(),
+    val owner : userInfo? = null
+)
+
+data class userInfo(
+    val userId : String? = null,
+    val username : String? = null,
+    val avatarUrl : String? = null,
+    val isPrivate : Boolean = false,
+    val isVerified : Boolean = false
+
 )
 data class StoryItem(
     val id: String? = "",

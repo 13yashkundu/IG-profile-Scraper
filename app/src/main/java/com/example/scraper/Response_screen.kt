@@ -51,9 +51,13 @@ class Response_screen : Fragment() {
                         }
                     }
                     CategoryType.STORIES -> {
-                        viewBinding.contentRecycler.adapter = storyAdapter(state.stroyList)
+                        viewBinding.contentRecycler.adapter = storyCircleAdapter(state.stroyList) { selectedStory ->
+                            parentFragmentManager.beginTransaction()
+                                .replace(R.id.fragment_container, storyDetail(selectedStory))
+                                .addToBackStack(null)
+                                .commit()
+                        }
                     }
-
                     CategoryType.REELS ->{
                         viewModel.getPosts()
                         val reelsList = state.postList.filter{ it.type?.lowercase() == "video"}

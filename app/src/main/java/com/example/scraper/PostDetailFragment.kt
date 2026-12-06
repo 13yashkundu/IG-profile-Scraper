@@ -91,7 +91,7 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
 
         if (isVideo && videoUrl.isNotBlank()) {
             btnPlay?.visibility = View.VISIBLE
-            playerView?.setOnClickListener {
+            view.findViewById<PlayerView>(R.id.player_view)?.setOnClickListener {
                 btnPlay.visibility = View.GONE
                 postImage?.visibility = View.INVISIBLE
                 playerView?.visibility = View.VISIBLE
