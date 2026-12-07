@@ -45,6 +45,7 @@ class Response_screen : Fragment() {
                     CategoryType.POSTS -> {
                         viewBinding.contentRecycler.adapter = postsAdapter(state.postList) { selectedPost ->
                             parentFragmentManager.beginTransaction()
+                                .setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left, R.anim.fade_in, R.anim.fade_out)
                                 .replace(R.id.fragment_container, PostDetailFragment(selectedPost))
                                 .addToBackStack(null)
                                 .commit()
@@ -55,7 +56,8 @@ class Response_screen : Fragment() {
                         val storiesData = state.storiesData
                         viewBinding.contentRecycler.adapter = storyCircleAdapter(storiesData) { completeData, clickedPosition ->
                             parentFragmentManager.beginTransaction()
-                                .replace(R.id.fragment_container, storyDetail(completeData, clickedPosition)) // 👈 Pass BOTH!
+                                .setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left, R.anim.fade_in, R.anim.fade_out)
+                                .replace(R.id.fragment_container, storyDetail(completeData, clickedPosition))
                                 .addToBackStack(null)
                                 .commit()
                         }
@@ -66,6 +68,7 @@ class Response_screen : Fragment() {
                         val reelsList = state.postList.filter{ it.type?.lowercase() == "video"}
                         viewBinding.contentRecycler.adapter = postsAdapter(reelsList){ reels ->
                             parentFragmentManager.beginTransaction()
+                                .setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left, R.anim.fade_in, R.anim.fade_out)
                                 .replace(R.id.fragment_container, PostDetailFragment(reels))
                                 .addToBackStack(null)
                                 .commit()
@@ -93,6 +96,7 @@ class Response_screen : Fragment() {
                         if (state.selectedHighlightData != null) {
                             val highlightData = state.selectedHighlightData
                             parentFragmentManager.beginTransaction()
+                                .setCustomAnimations(R.anim.slide_in_right, R.anim.slide_out_left, R.anim.fade_in, R.anim.fade_out)
                                 .replace(R.id.fragment_container, storyDetail(highlightData))
                                 .addToBackStack(null)
                                 .commit()

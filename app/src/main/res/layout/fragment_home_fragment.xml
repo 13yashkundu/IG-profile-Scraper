@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:animateLayoutChanges="true"
     android:background="@drawable/bg_premium_dark_gradient"
     android:padding="20dp"
     tools:context=".Home_fragment">
@@ -209,17 +210,28 @@
             android:layout_width="44dp"
             android:layout_height="44dp"
             android:background="@drawable/bg_purple_accent_gradient"
+            android:clickable="true"
+            android:focusable="true"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent">
 
             <ImageView
+                android:id="@+id/img_search_icon"
                 android:layout_width="20dp"
                 android:layout_height="20dp"
                 android:layout_gravity="center"
                 android:contentDescription="Search"
                 android:src="@drawable/search_icon"
                 app:tint="@color/white" />
+
+            <ProgressBar
+                android:id="@+id/progress_search"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:indeterminateTint="@color/white"
+                android:visibility="gone" />
 
         </FrameLayout>
 

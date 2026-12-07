@@ -16,6 +16,7 @@
             android:id="@+id/response_screen"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:animateLayoutChanges="true"
             android:paddingTop="20dp"
             android:paddingBottom="16dp"
             tools:context=".Respponse_screen">

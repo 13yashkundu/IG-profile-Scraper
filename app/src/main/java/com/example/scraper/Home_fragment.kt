@@ -35,6 +35,17 @@ class Home_fragment : Fragment() {
 
         viewLifecycleOwner.lifecycleScope.launch {
             viewModel.uiState.collect { state ->
+                // Toggle searching animation
+                if (state.isSearching) {
+                    binding.imgSearchIcon.visibility = View.GONE
+                    binding.progressSearch.visibility = View.VISIBLE
+                    binding.searchButton.isEnabled = false
+                } else {
+                    binding.imgSearchIcon.visibility = View.VISIBLE
+                    binding.progressSearch.visibility = View.GONE
+                    binding.searchButton.isEnabled = true
+                }
+
                 if (state.errMsg.isNotEmpty()){
                     Toast.makeText(requireContext(), state.errMsg, Toast.LENGTH_SHORT).show()
                 }
@@ -43,6 +54,12 @@ class Home_fragment : Fragment() {
                     viewModel.onNavigated()
                     android.util.Log.d("NAV_DEBUG", "Navigating! shouldNavigate=${state.shouldNavigate}, profile=${state.profileInfo}")
                     parentFragmentManager.beginTransaction()
+                        .setCustomAnimations(
+                            R.anim.slide_in_right,
+                            R.anim.slide_out_left,
+                            R.anim.fade_in,
+                            R.anim.fade_out
+                        )
                         .replace(R.id.fragment_container, Response_screen())
                         .addToBackStack(null)
                         .commit()
