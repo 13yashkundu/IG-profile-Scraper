@@ -290,12 +290,22 @@ class Response_screen : Fragment() {
             .into(viewBinding.profilePicture)
 
         viewBinding.tvHeaderUsername.text = profileInfo?.username ?: ""
-        viewBinding.postsCount.text = (profileInfo?.postsCount ?: 0).toString()
-        viewBinding.followersCount.text = (profileInfo?.followersCount ?: 0).toString()
-        viewBinding.followingCount.text = (profileInfo?.followingCount ?: 0).toString()
+        viewBinding.postsCount.text = formatCount(profileInfo?.postsCount)
+        viewBinding.followersCount.text = formatCount(profileInfo?.followersCount)
+        viewBinding.followingCount.text = formatCount(profileInfo?.followingCount)
         viewBinding.fullName.text = profileInfo?.fullName ?: ""
         viewBinding.bio.text = profileInfo?.biography ?: ""
         viewBinding.externalLink.text = profileInfo?.externalUrl ?: ""
+    }
+
+    private fun formatCount(count: Int?): String {
+        if (count == null || count <= 0) return "0"
+        return when {
+            count >= 1_000_000_000 -> String.format(java.util.Locale.US, "%.1fB", count / 1_000_000_000.0).replace(".0B", "B")
+            count >= 1_000_000 -> String.format(java.util.Locale.US, "%.1fM", count / 1_000_000.0).replace(".0M", "M")
+            count >= 1_000 -> String.format(java.util.Locale.US, "%.1fK", count / 1000.0).replace(".0K", "K")
+            else -> count.toString()
+        }
     }
 
     override fun onDestroyView() {

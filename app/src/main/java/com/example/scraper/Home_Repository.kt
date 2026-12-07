@@ -14,9 +14,9 @@ class Home_Repository {
             fullName = "$username Official",
             avatarUrl = "",
             biography = "Testing search animations without wasting API calls ✨",
-            postsCount = 120,
-            followersCount = 45800,
-            followingCount = 180,
+            postsCount = 1230,
+            followersCount = 459800,
+            followingCount = 18560,
             externalUrl = "instagram.com/$username"
         )
         return Response.success(ProfileResponse(result = mockProfile))

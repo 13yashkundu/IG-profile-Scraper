@@ -37,7 +37,7 @@ class postsAdapter(val postsList: List<items>, private val onItemClick : (items)
             .into(holder.view.imgPostGridThumbnail)
 
         val likes = mediaItems?.likeCount
-        holder.view.tvPostLikes.text = if (likes != null && likes > 0) likes.toString() else " "
+        holder.view.tvPostLikes.text = if (likes != null && likes > 0) formatCount(likes) else " "
 
         holder.view.imgPostTypeBadge.apply {
             when (currentItem.type?.lowercase()) {
@@ -57,4 +57,14 @@ class postsAdapter(val postsList: List<items>, private val onItemClick : (items)
     }
 
     override fun getItemCount(): Int = postsList.size
+
+    private fun formatCount(count: Int?): String {
+        if (count == null || count <= 0) return "0"
+        return when {
+            count >= 1_000_000_000 -> String.format(java.util.Locale.US, "%.1fB", count / 1_000_000_000.0).replace(".0B", "B")
+            count >= 1_000_000 -> String.format(java.util.Locale.US, "%.1fM", count / 1_000_000.0).replace(".0M", "M")
+            count >= 1_000 -> String.format(java.util.Locale.US, "%.1fK", count / 1000.0).replace(".0K", "K")
+            else -> count.toString()
+        }
+    }
 }
