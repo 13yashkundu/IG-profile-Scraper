@@ -18,8 +18,8 @@
 
         <ImageView
             android:id="@+id/img_app_logo"
-            android:layout_width="52dp"
-            android:layout_height="52dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:contentDescription="Spy Icon"
             android:src="@drawable/ic_spy_hat_glasses"
             app:layout_constraintStart_toStartOf="parent"
@@ -27,16 +27,17 @@
 
         <LinearLayout
             android:id="@+id/title_container"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="14dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="8dp"
             android:gravity="start"
             android:orientation="vertical"
             app:layout_constraintBottom_toBottomOf="@+id/img_app_logo"
+            app:layout_constraintEnd_toStartOf="@+id/status_pill"
             app:layout_constraintStart_toEndOf="@+id/img_app_logo"
             app:layout_constraintTop_toTopOf="@+id/img_app_logo">
 
-            <!-- Dual-Tone Brand Typography -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
@@ -48,37 +49,59 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-black"
-                    android:letterSpacing="0.04"
+                    android:letterSpacing="0.03"
                     android:text="Scrap"
-                    android:textColor="@color/white"
-                    android:textSize="26sp" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="24sp" />
 
                 <TextView
                     android:id="@+id/tv_app_title_accent"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:fontFamily="sans-serif-black"
-                    android:letterSpacing="0.04"
+                    android:letterSpacing="0.03"
                     android:text="er"
-                    android:textColor="@color/accent_purple_bright"
-                    android:textSize="26sp" />
-
-                <!-- Glowing Purple Accent Dot -->
-                <View
-                    android:layout_width="6dp"
-                    android:layout_height="6dp"
-                    android:layout_marginStart="6dp"
-                    android:background="@drawable/bg_purple_accent_gradient" />
+                    android:textColor="@color/accent_pink"
+                    android:textSize="24sp" />
             </LinearLayout>
 
-            <!-- Subtitle Badge with Spaced Lettering -->
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:fontFamily="sans-serif-medium"
-                android:letterSpacing="0.18"
+                android:letterSpacing="0.16"
                 android:text="STEALTH ENGINE"
                 android:textColor="@color/text_secondary"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <!-- Live Emerald Status Pill -->
+        <LinearLayout
+            android:id="@+id/status_pill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_dark_card"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="10dp"
+            android:paddingVertical="6dp"
+            app:layout_constraintBottom_toBottomOf="@id/img_app_logo"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/img_app_logo">
+
+            <View
+                android:layout_width="7dp"
+                android:layout_height="7dp"
+                android:background="@color/accent_emerald" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:fontFamily="sans-serif-bold"
+                android:letterSpacing="0.08"
+                android:text="ONLINE"
+                android:textColor="@color/accent_emerald"
                 android:textSize="10sp" />
         </LinearLayout>
 
@@ -93,7 +116,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/title_container">
 
-            <!-- Tile 1 -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -108,7 +130,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="⚡ 0.4s"
-                    android:textColor="@color/accent_purple_bright"
+                    android:textColor="@color/accent_amber"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -121,7 +143,6 @@
                     android:textSize="11sp" />
             </LinearLayout>
 
-            <!-- Tile 2 -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -136,7 +157,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="🔒 100%"
-                    android:textColor="#4ADE80"
+                    android:textColor="@color/accent_emerald"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -149,7 +170,6 @@
                     android:textSize="11sp" />
             </LinearLayout>
 
-            <!-- Tile 3 -->
             <LinearLayout
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -164,7 +184,7 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:text="📊 Multi"
-                    android:textColor="#60A5FA"
+                    android:textColor="@color/accent_cyan"
                     android:textSize="14sp"
                     android:textStyle="bold" />
 
@@ -184,7 +204,7 @@
             android:id="@+id/search_bar"
             android:layout_width="0dp"
             android:layout_height="56dp"
-            android:layout_marginTop="20dp"
+            android:layout_marginTop="18dp"
             android:background="@drawable/bg_search_input"
             android:paddingStart="16dp"
             android:paddingEnd="6dp"
@@ -192,21 +212,42 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/metrics_tiles_container">
 
-            <!-- Search Input -->
+            <!-- Search Input with Keyboard ActionSearch -->
             <EditText
                 android:id="@+id/search_input"
                 android:layout_width="0dp"
                 android:layout_height="match_parent"
-                android:layout_marginEnd="12dp"
+                android:layout_marginEnd="6dp"
                 android:background="@null"
-                android:hint="Enter Instagram username..."
-                android:inputType="textPersonName"
-                android:textColor="@color/white"
+                android:hint="Enter @username"
+                android:imeOptions="actionSearch"
+                android:inputType="textNoSuggestions"
+                android:maxLines="1"
+                android:singleLine="true"
+                android:textColor="@color/text_primary"
                 android:textColorHint="@color/text_hint"
                 android:textSize="14sp"
                 app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toStartOf="@+id/search_button"
+                app:layout_constraintEnd_toStartOf="@+id/btn_clear_search"
                 app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Clear Button -->
+            <TextView
+                android:id="@+id/btn_clear_search"
+                android:layout_width="32dp"
+                android:layout_height="32dp"
+                android:layout_marginEnd="6dp"
+                android:background="?android:attr/selectableItemBackgroundBorderless"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="✕"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                android:visibility="gone"
+                app:layout_constraintBottom_toBottomOf="parent"
+                app:layout_constraintEnd_toStartOf="@+id/search_button"
                 app:layout_constraintTop_toTopOf="parent" />
 
             <!-- Gradient Action Button -->
@@ -217,6 +258,7 @@
                 android:background="@drawable/bg_purple_accent_gradient"
                 android:clickable="true"
                 android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -237,17 +279,15 @@
                     android:layout_gravity="center"
                     android:indeterminateTint="@color/white"
                     android:visibility="gone" />
-
             </FrameLayout>
 
-            <!-- Horizontal Indeterminate Progress Bar for Searching Animation -->
             <ProgressBar
                 android:id="@+id/progress_search_horizontal"
                 style="?android:attr/progressBarStyleHorizontal"
                 android:layout_width="0dp"
                 android:layout_height="3dp"
                 android:indeterminate="true"
-                android:indeterminateTint="@color/accent_purple_bright"
+                android:indeterminateTint="@color/accent_pink"
                 android:visibility="gone"
                 app:layout_constraintBottom_toBottomOf="parent"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -264,21 +304,20 @@
             android:fontFamily="sans-serif-medium"
             android:letterSpacing="0.06"
             android:text="Scanning profile..."
-            android:textColor="@color/accent_purple_bright"
+            android:textColor="@color/accent_cyan"
             android:textSize="12sp"
             android:visibility="gone"
             app:layout_constraintStart_toStartOf="@id/search_bar"
             app:layout_constraintTop_toBottomOf="@id/search_bar" />
 
-        <!-- Boxy Category Cards Scroll Container (Profile, Stories, Posts, Reels, Highlights) -->
+        <!-- Category Quick-Filter Chips (Color-coded icons) -->
         <HorizontalScrollView
             android:id="@+id/boxy_cards_scroll_container"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="16dp"
             android:clipToPadding="false"
-            android:paddingStart="16dp"
-            android:paddingEnd="16dp"
+            android:paddingHorizontal="2dp"
             android:scrollbars="none"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
@@ -291,49 +330,59 @@
 
                 <LinearLayout
                     android:id="@+id/card_profile"
-                    style="@style/CategoryChip">
-                    <ImageView style="@style/CategoryChipIcon" android:src="@drawable/ic_box_profile" />
+                    style="@style/CategoryChip"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView style="@style/CategoryChipIcon" android:src="@drawable/ic_box_profile" app:tint="@color/accent_emerald" />
                     <TextView style="@style/CategoryChipLabel" android:text="Profile" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/card_stories"
-                    style="@style/CategoryChip">
-                    <ImageView style="@style/CategoryChipIcon" android:src="@drawable/ic_box_stories" />
+                    style="@style/CategoryChip"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView style="@style/CategoryChipIcon" android:src="@drawable/ic_box_stories" app:tint="@color/accent_pink" />
                     <TextView style="@style/CategoryChipLabel" android:text="Stories" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/card_posts"
-                    style="@style/CategoryChip">
-                    <ImageView style="@style/CategoryChipIcon" android:src="@drawable/ic_box_posts" />
+                    style="@style/CategoryChip"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView style="@style/CategoryChipIcon" android:src="@drawable/ic_box_posts" app:tint="@color/accent_cyan" />
                     <TextView style="@style/CategoryChipLabel" android:text="Posts" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/card_reels"
-                    style="@style/CategoryChip">
-                    <ImageView style="@style/CategoryChipIcon" android:src="@drawable/ic_box_reels" />
+                    style="@style/CategoryChip"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView style="@style/CategoryChipIcon" android:src="@drawable/ic_box_reels" app:tint="@color/accent_purple_bright" />
                     <TextView style="@style/CategoryChipLabel" android:text="Reels" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:id="@+id/card_highlights"
                     style="@style/CategoryChip"
-                    android:layout_marginEnd="0dp">
-                    <ImageView style="@style/CategoryChipIcon" android:src="@drawable/ic_box_highlights" />
+                    android:layout_marginEnd="0dp"
+                    android:clickable="true"
+                    android:focusable="true">
+                    <ImageView style="@style/CategoryChipIcon" android:src="@drawable/ic_box_highlights" app:tint="@color/accent_amber" />
                     <TextView style="@style/CategoryChipLabel" android:text="Highlights" />
                 </LinearLayout>
 
             </LinearLayout>
         </HorizontalScrollView>
 
-        <!-- Search History & Empty State Container (0dp height tied to bottom of parent!) -->
+        <!-- Search History & Quick Try Container -->
         <LinearLayout
             android:id="@+id/history_container"
             android:layout_width="0dp"
             android:layout_height="0dp"
-            android:layout_marginTop="16dp"
+            android:layout_marginTop="18dp"
             android:orientation="vertical"
             android:visibility="visible"
             app:layout_constraintBottom_toBottomOf="parent"
@@ -353,20 +402,20 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
+                    android:fontFamily="sans-serif-bold"
                     android:text="Recent Searches"
                     android:textColor="@color/text_primary"
-                    android:textSize="22sp" />
+                    android:textSize="18sp" />
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="2dp"
                     android:text="See all"
-                    android:textColor="@color/accent_purple_bright"
+                    android:textColor="@color/accent_cyan"
                     android:visibility="gone" />
             </LinearLayout>
 
-            <!-- 0dp + layout_weight="1" stretches this dark card all the way to the bottom -->
             <FrameLayout
                 android:id="@+id/search_history_frame"
                 android:layout_width="match_parent"
@@ -382,14 +431,73 @@
                     android:layout_height="match_parent"
                     android:visibility="gone" />
 
-                <!-- Empty Search View centered inside the stretched card -->
-                <include
-                    android:id="@+id/empty_search"
-                    layout="@layout/fragment_empty_search_history"
+                <!-- Empty State + 1-Tap Quick-Try Chips -->
+                <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
-                    android:visibility="visible" />
+                    android:gravity="center"
+                    android:orientation="vertical">
+
+                    <include
+                        android:id="@+id/empty_search"
+                        layout="@layout/fragment_empty_search_history"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:visibility="visible" />
+
+                    <LinearLayout
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/chip_sample_1"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_search_input"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:text="@instagram"
+                            android:textColor="@color/accent_cyan"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/chip_sample_2"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginEnd="8dp"
+                            android:background="@drawable/bg_search_input"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:text="@nasa"
+                            android:textColor="@color/accent_pink"
+                            android:textSize="12sp" />
+
+                        <TextView
+                            android:id="@+id/chip_sample_3"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:background="@drawable/bg_search_input"
+                            android:clickable="true"
+                            android:focusable="true"
+                            android:foreground="?attr/selectableItemBackground"
+                            android:paddingHorizontal="12dp"
+                            android:paddingVertical="6dp"
+                            android:text="@natgeo"
+                            android:textColor="@color/accent_amber"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+                </LinearLayout>
 
             </FrameLayout>
 

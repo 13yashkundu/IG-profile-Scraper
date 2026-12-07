@@ -179,6 +179,9 @@ class Home_fragment : Fragment() {
         statusPulseAnimator = null
     }
 
+
+
+
     override fun onDestroyView() {
         super.onDestroyView()
         stopSearchAnimators()
