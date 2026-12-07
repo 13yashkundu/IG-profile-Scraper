@@ -24,6 +24,8 @@ class Home_Repository {
     }
 
     suspend fun getSpecificHighlight(highlightId: String): Response<specificHighlightInfo> {
-        return ClientAPI.instagramAPI.getSpecificHighlight(userRequest(highlightId))
+        return ClientAPI.instagramAPI.getSpecificHighlight(
+            highlightStoriesRequest(highlightId)
+        )
     }
 }

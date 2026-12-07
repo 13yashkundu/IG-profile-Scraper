@@ -11,6 +11,10 @@ data class userRequest(
     val username : String
 )
 
+data class highlightStoriesRequest(
+    val highlightId: String
+)
+
 interface API {
     @POST("instagram-scraper/userInfo")
     suspend fun getProfile(
@@ -34,6 +38,6 @@ interface API {
 
     @POST("instagram-scraper/highlightStories")
     suspend fun getSpecificHighlight(
-        @Body request: userRequest
+        @Body request: highlightStoriesRequest
     ): Response<specificHighlightInfo>
 }
