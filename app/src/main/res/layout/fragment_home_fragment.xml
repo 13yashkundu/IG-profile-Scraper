@@ -235,8 +235,35 @@
 
         </FrameLayout>
 
+        <!-- Horizontal Indeterminate Progress Bar for Searching Animation -->
+        <ProgressBar
+            android:id="@+id/progress_search_horizontal"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp"
+            android:layout_height="3dp"
+            android:indeterminate="true"
+            android:indeterminateTint="@color/accent_purple_bright"
+            android:visibility="gone"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent" />
+
     </androidx.constraintlayout.widget.ConstraintLayout>
 
+    <!-- Live Scanning Status Text -->
+    <TextView
+        android:id="@+id/tv_search_status"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:fontFamily="sans-serif-medium"
+        android:letterSpacing="0.06"
+        android:text="Scanning profile..."
+        android:textColor="@color/accent_purple_bright"
+        android:textSize="12sp"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="@id/search_bar"
+        app:layout_constraintTop_toBottomOf="@id/search_bar" />
 
     <!-- Boxy Category Cards Scroll Container (Profile, Stories, Posts, Reels, Highlights) -->
     <HorizontalScrollView
