@@ -11,10 +11,10 @@ import android.widget.VideoView
 import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
 
-class storyDetail(
-    val selectedStoryItem: StoryItem? = null,
-    val storiesData: StoryItems? = null
-) : Fragment() {
+class storyDetail(val selectedStory: StoryItems? = null, val initialPosition: Int = 0) : Fragment() {
+
+    private var storyList: List<StoryItem> = emptyList()
+    private var currentIndex: Int = initialPosition // Abhi konsi story play ho rahi hai (0, 1, 2...)
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -27,14 +27,11 @@ class storyDetail(
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        view.findViewById<View>(R.id.btn_close_story)?.setOnClickListener {
-            if (parentFragmentManager.backStackEntryCount > 0) {
-                parentFragmentManager.popBackStack()
-            }
-        }
+        storyList = selectedStory?.items ?: emptyList()
 
-        // 2. Owner Avatar & Username
-        val owner = storiesData?.owner
+        val owner = selectedStory?.owner
+        view.findViewById<TextView>(R.id.tv_story_username)?.text = owner?.username ?: ""
+
         val avatarView = view.findViewById<ImageView>(R.id.img_story_avatar)
         if (avatarView != null) {
             Glide.with(this)
@@ -44,25 +41,52 @@ class storyDetail(
                 .into(avatarView)
         }
 
-        view.findViewById<TextView>(R.id.tv_story_username)?.text = owner?.username ?: ""
+        // Close 'X' Button
+        view.findViewById<View>(R.id.btn_close_story)?.setOnClickListener {
+            if (parentFragmentManager.backStackEntryCount > 0) {
+                parentFragmentManager.popBackStack()
+            }
+        }
 
-        // 3. Display the exact clicked story item
-        val storyToDisplay = selectedStoryItem ?: storiesData?.items?.firstOrNull()
-        val timeAgoText = formatTimeAgo(storyToDisplay?.takenAt)
+        if (storyList.isNotEmpty()) {
+            displayStoryAtIndex(currentIndex, view)
+        }
+
+        // 5. Next / Previous Tap Gesture Handler (Complete List Cycle)
+        view.setOnClickListener {
+            if (currentIndex < storyList.size - 1) {
+                currentIndex++
+                displayStoryAtIndex(currentIndex, view)
+            } else {
+                parentFragmentManager.popBackStack()
+            }
+        }
+    }
+
+    /**
+     * Display specific index's stori from the complete list
+     */
+    private fun displayStoryAtIndex(index: Int, view: View) {
+        if (index !in storyList.indices) return
+
+        val currentItem = storyList[index]
+
+        // Timestamp Set Karein
+        val timeAgoText = formatTimeAgo(currentItem.takenAt)
         view.findViewById<TextView>(R.id.tv_story_time)?.text = timeAgoText
 
-        // 4. Handle Media (Image vs Video)
-        val mediaUrl = storyToDisplay?.url ?: storyToDisplay?.thumbnailUrl ?: ""
+        // Media Load Karein (Image vs Video)
+        val mediaUrl = currentItem.url ?: currentItem.thumbnailUrl ?: ""
         val imageView = view.findViewById<ImageView>(R.id.story_image_view)
         val videoView = view.findViewById<VideoView>(R.id.story_video_view)
 
-        if (storyToDisplay?.type?.lowercase() == "video") {
+        if (currentItem.type?.lowercase() == "video") {
             imageView?.visibility = View.GONE
             videoView?.visibility = View.VISIBLE
             if (mediaUrl.isNotEmpty()) {
                 videoView?.setVideoURI(Uri.parse(mediaUrl))
                 videoView?.setOnPreparedListener { mp ->
-                    mp.isLooping = true
+                    mp.isLooping = false
                     videoView.start()
                 }
             }
@@ -81,11 +105,8 @@ class storyDetail(
 
     private fun formatTimeAgo(takenAt: Long?): String {
         if (takenAt == null || takenAt <= 0L) return ""
-
-        // Handle seconds vs milliseconds timestamps
         val timestampMs = if (takenAt < 10_000_000_000L) takenAt * 1000L else takenAt
         val diffMs = System.currentTimeMillis() - timestampMs
-
         if (diffMs < 0) return "Just now"
 
         val minutes = diffMs / (1000 * 60)

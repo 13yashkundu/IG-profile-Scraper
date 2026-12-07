@@ -7,8 +7,8 @@ import com.bumptech.glide.Glide
 import com.example.scraper.databinding.ItemStoryCircleBinding
 
 class storyCircleAdapter(
-    val storyList: List<StoryItem>,
-    private val onItemClick: (StoryItem) -> Unit
+    val storyData: StoryItems? = null,
+    private val onItemClick: (storyData: StoryItems, position: Int) -> Unit // 👈 Passes StoryItems + Position!
 ) : RecyclerView.Adapter<storyCircleAdapter.storyCircleViewHolder>() {
 
     class storyCircleViewHolder(val binding: ItemStoryCircleBinding) :
@@ -24,7 +24,7 @@ class storyCircleAdapter(
     }
 
     override fun onBindViewHolder(holder: storyCircleViewHolder, position: Int) {
-        val currentStory = storyList[position]
+        val currentStory = storyData?.items?.getOrNull(position) ?: return
         val imageUrl = currentStory.thumbnailUrl?.ifBlank { currentStory.url } ?: currentStory.url ?: ""
 
         Glide.with(holder.itemView.context)
@@ -33,12 +33,14 @@ class storyCircleAdapter(
             .error(R.drawable.ic_spy_hat_glasses)
             .into(holder.binding.imgStoryCircle)
 
-        holder.binding.tvStoryLabel.text = "Story ${position + 1}"
+        holder.binding.tvStoryLabel.text = currentStory.title ?: "Story ${position + 1}"
 
         holder.itemView.setOnClickListener {
-            onItemClick(currentStory)
+            storyData?.let { data ->
+                onItemClick(data, position) // 👈 Complete StoryItems + Clicked Position passed!
+            }
         }
     }
 
-    override fun getItemCount(): Int = storyList.size
+    override fun getItemCount(): Int = storyData?.items?.size ?: 0
 }
