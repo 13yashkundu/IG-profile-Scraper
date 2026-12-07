@@ -70,10 +70,21 @@ class Response_screen : Fragment() {
                                 .commit()
                         }
                     }
-//
-//                    CategoryType.HIGHLIGHTS ->{
-//                        val highlightList = state.highlightList
-//                    }
+
+                    CategoryType.HIGHLIGHTS ->{
+                        val highlightList = state?.highlightData?.result?.items
+                        val mappedList : List<StoryItem> = highlightList?.map { highlight ->
+                            StoryItem(
+                                id = highlight.id,
+                                thumbnailUrl = highlight.coverImageUrl,
+                                title = highlight.title
+                            )
+                        }?: emptyList()
+                        viewBinding.contentRecycler.adapter = storyCircleAdapter(mappedList){ clickedItem ->
+                            val highlightId = clickedItem.id
+
+                        }
+                    }
                     else -> {}
                 }
 

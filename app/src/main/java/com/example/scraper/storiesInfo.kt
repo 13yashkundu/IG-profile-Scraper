@@ -22,6 +22,7 @@ data class StoryItem(
     val type: String? = "",
     val url: String? = "",
     val thumbnailUrl: String? = "",
+    val title : String? = null,
     val width: Int? = 0,
     val height: Int? = 0,
     val duration: Double? = 0.0,
