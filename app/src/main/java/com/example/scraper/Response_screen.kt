@@ -92,7 +92,6 @@ class Response_screen : Fragment() {
 
                         if (state.selectedHighlightData != null) {
                             val highlightData = state.selectedHighlightData
-                            viewModel.onHighlightNavigated()
                             parentFragmentManager.beginTransaction()
                                 .replace(R.id.fragment_container, storyDetail(highlightData))
                                 .addToBackStack(null)

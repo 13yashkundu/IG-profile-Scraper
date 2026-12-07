@@ -1,6 +1,5 @@
 package com.example.scraper
 
-import android.media.MediaPlayer
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -23,10 +22,11 @@ import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
 import androidx.media3.ui.PlayerView
+
 class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
 
     private val viewModel: Home_ViewModel by activityViewModels()
-    private var mediaPlayer: MediaPlayer? = null
+    private var exoPlayer: ExoPlayer? = null
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -61,7 +61,6 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
         }
 
         // 3. Post Image & Video/Audio Setup
-
         val firstMedia = selectedPost?.media?.firstOrNull()
         val mediaItems = selectedPost
         val isVideo = selectedPost?.type?.lowercase() == "video" ||
@@ -73,8 +72,9 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
         val postImage = view.findViewById<ImageView>(R.id.post_image)
         val playerView = view.findViewById<PlayerView>(R.id.player_view)
         val btnPlay = view.findViewById<View>(R.id.btn_play)
+        val mediaContainer = view.findViewById<View>(R.id.media_container)
 
-// Thumbnail image load
+        // Thumbnail image load
         val thumbnailUrl = if (isVideo) {
             firstMedia?.thumbnailUrl?.ifBlank { firstMedia.url } ?: ""
         } else {
@@ -89,14 +89,33 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
                 .into(postImage)
         }
 
-        if (isVideo && videoUrl.isNotBlank()) {
-            btnPlay?.visibility = View.VISIBLE
-            view.findViewById<PlayerView>(R.id.player_view)?.setOnClickListener {
-                btnPlay.visibility = View.GONE
+        // Toggle Play / Pause video lambda
+        val togglePlayPause = {
+            if (exoPlayer == null) {
+                // First tap: start video from beginning
+                btnPlay?.visibility = View.GONE
                 postImage?.visibility = View.INVISIBLE
                 playerView?.visibility = View.VISIBLE
                 playVideo(playerView, videoUrl)
+            } else if (exoPlayer?.isPlaying == true) {
+                // Currently playing: pause video and show play button overlay
+                exoPlayer?.pause()
+                btnPlay?.visibility = View.VISIBLE
+            } else {
+                // Currently paused: resume playing from current position
+                exoPlayer?.play()
+                btnPlay?.visibility = View.GONE
             }
+        }
+
+        if (isVideo && videoUrl.isNotBlank()) {
+            btnPlay?.visibility = View.VISIBLE
+
+            // Attach toggle play/pause listener to entire video container, thumbnail, and play button
+            mediaContainer?.setOnClickListener { togglePlayPause() }
+            btnPlay?.setOnClickListener { togglePlayPause() }
+            postImage?.setOnClickListener { togglePlayPause() }
+            playerView?.setOnClickListener { togglePlayPause() }
         } else {
             btnPlay?.visibility = View.GONE
             playerView?.visibility = View.GONE
@@ -117,7 +136,6 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
             // Handle media download action
         }
     }
-    private var exoPlayer: ExoPlayer? = null
 
     @OptIn(UnstableApi::class)
     private fun playVideo(playerView: PlayerView?, videoUrl: String) {
@@ -140,7 +158,7 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
             .build()
 
         exoPlayer = player
-        playerView.player = player // <-- Isi line se video screen par dikhegi!
+        playerView.player = player
 
         player.addListener(object : Player.Listener {
             override fun onPlayerError(error: PlaybackException) {

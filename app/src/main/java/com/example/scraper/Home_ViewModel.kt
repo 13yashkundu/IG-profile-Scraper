@@ -258,10 +258,6 @@ class Home_ViewModel : ViewModel() {
         }
     }
 
-    fun onHighlightNavigated() {
-        _uiState.value = _uiState.value.copy(selectedHighlightData = null)
-    }
-
     fun clearProfileData(){
         _uiState.value = _uiState.value.copy(
             profileInfo = null,
