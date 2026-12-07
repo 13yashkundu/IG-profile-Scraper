@@ -464,7 +464,7 @@
                             android:foreground="?attr/selectableItemBackground"
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="6dp"
-                            android:text="@instagram"
+                            android:text="instagram"
                             android:textColor="@color/accent_cyan"
                             android:textSize="12sp" />
 
@@ -479,7 +479,7 @@
                             android:foreground="?attr/selectableItemBackground"
                             android:paddingHorizontal="12dp"
                             android:paddingVertical="6dp"
-                            android:text="@nasa"
+                            android:text="nasa"
                             android:textColor="@color/accent_pink"
                             android:textSize="12sp" />
 

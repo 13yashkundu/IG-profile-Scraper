@@ -282,6 +282,14 @@ class Response_screen : Fragment() {
             .start()
     }
 
+    private fun formatCount(count: Int): String {
+        return when {
+            count >= 1_000_000 -> String.format("%.1fM", count / 1_000_000.0).replace(".0M", "M")
+            count >= 1_000 -> String.format("%.1fK", count / 1_000.0).replace(".0K", "K")
+            else -> count.toString()
+        }
+    }
+
     fun setProfileHeader(profileInfo: profileInfo?) {
         Glide.with(this)
             .load(profileInfo?.avatarUrl)
@@ -289,13 +297,30 @@ class Response_screen : Fragment() {
             .error(R.drawable.ic_spy_app_logo)
             .into(viewBinding.profilePicture)
 
-        viewBinding.tvHeaderUsername.text = profileInfo?.username ?: ""
-        viewBinding.postsCount.text = formatCount(profileInfo?.postsCount)
-        viewBinding.followersCount.text = formatCount(profileInfo?.followersCount)
-        viewBinding.followingCount.text = formatCount(profileInfo?.followingCount)
+        val verifiedMark = if (profileInfo?.isVerified == true) " ✓" else ""
+        viewBinding.tvHeaderUsername.text = (profileInfo?.username ?: "") + verifiedMark
+
+        viewBinding.postsCount.text = formatCount(profileInfo?.postsCount ?: 0)
+        viewBinding.followersCount.text = formatCount(profileInfo?.followersCount ?: 0)
+        viewBinding.followingCount.text = formatCount(profileInfo?.followingCount ?: 0)
+
         viewBinding.fullName.text = profileInfo?.fullName ?: ""
-        viewBinding.bio.text = profileInfo?.biography ?: ""
-        viewBinding.externalLink.text = profileInfo?.externalUrl ?: ""
+
+        val bioText = profileInfo?.biography?.trim() ?: ""
+        viewBinding.bio.visibility = if (bioText.isEmpty()) View.GONE else View.VISIBLE
+        viewBinding.bio.text = bioText
+
+        val linkText = profileInfo?.externalUrl?.trim() ?: ""
+        if (linkText.isEmpty()) {
+            viewBinding.externalLink.visibility = View.GONE
+        } else {
+            viewBinding.externalLink.visibility = View.VISIBLE
+            viewBinding.externalLink.text = "🔗 $linkText"
+            viewBinding.externalLink.setOnClickListener {
+                val url = if (linkText.startsWith("http")) linkText else "https://$linkText"
+                startActivity(android.content.Intent(android.content.Intent.ACTION_VIEW, android.net.Uri.parse(url)))
+            }
+        }
     }
 
     private fun formatCount(count: Int?): String {

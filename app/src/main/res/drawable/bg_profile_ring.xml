@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Outer Gradient Ring (Amber -> Rose Pink -> Violet) -->
+    <item>
+        <shape android:shape="oval">
+            <gradient
+                android:angle="45"
+                android:centerColor="@color/accent_pink"
+                android:endColor="@color/accent_purple"
+                android:startColor="@color/accent_amber"
+                android:type="linear" />
+        </shape>
+    </item>
+
+    <!-- Crisp Dark Gap Between Ring & Photo -->
+    <item
+        android:bottom="2.5dp"
+        android:left="2.5dp"
+        android:right="2.5dp"
+        android:top="2.5dp">
+        <shape android:shape="oval">
+            <solid android:color="@color/bg_dark_center" />
+        </shape>
+    </item>
+
+</layer-list>
