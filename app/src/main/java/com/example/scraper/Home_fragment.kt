@@ -36,6 +36,41 @@ class Home_fragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
+
+        // 1. Show/Hide Clear Button while typing
+        binding.searchInput.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                binding.btnClearSearch.visibility = if (s.isNullOrEmpty()) View.GONE else View.VISIBLE
+            }
+            override fun afterTextChanged(s: android.text.Editable?) {}
+        })
+
+        binding.btnClearSearch.setOnClickListener {
+            binding.searchInput.text?.clear()
+        }
+
+// 2. Trigger Search directly from Keyboard "Search" key
+        binding.searchInput.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) {
+                binding.searchButton.performClick()
+                true
+            } else false
+        }
+
+// 3. 1-Tap Quick-Try Sample Chips
+        listOf(binding.chipSample1, binding.chipSample2, binding.chipSample3).forEach { chip ->
+            chip.setOnClickListener {
+                val sample = chip.text.toString().replace("@", "")
+                binding.searchInput.setText(sample)
+                binding.searchInput.setSelection(sample.length)
+                viewModel.getProfile(sample)
+            }
+        }
+
+
+
+
         playEntranceAnimation()
 
         viewLifecycleOwner.lifecycleScope.launch {
