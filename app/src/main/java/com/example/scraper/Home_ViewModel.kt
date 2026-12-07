@@ -21,6 +21,7 @@ data class HomeUiState(
     val postList : List<items> = emptyList(),
     val storiesData : StoryItems? = null,
     val shouldNavigate : Boolean = false,
+    val selectedHighlightData: StoryItems? = null,
     val highlightData : highlightInfo? = null
 )
 
@@ -217,15 +218,30 @@ class Home_ViewModel : ViewModel() {
         }
     }
 
-    fun getSpecificHighlight(highlightId: String, onSuccess: (List<StoryItem>) -> Unit) {
+    fun getSpecificHighlight(highlightId: String) {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(isSearching = true)
             try {
                 val response = repository.getSpecificHighlight(highlightId)
                 if (response.isSuccessful) {
-                    _uiState.value = _uiState.value.copy(isSearching = false)
-                    val highlightStoryItems = response.body()?.result?.items ?: emptyList()
-                    onSuccess(highlightStoryItems)
+                    val highlightStoryItems = response.body()?.result?.items
+
+                    // Construct owner from current profileInfo
+                    val currentProfile = _uiState.value.profileInfo
+                    val ownerInfo = userInfo(
+                        username = currentProfile?.username,
+                        avatarUrl = currentProfile?.avatarUrl
+                    )
+
+                    val highlightStoryList = StoryItems(
+                        items = highlightStoryItems,
+                        owner = ownerInfo
+                    )
+
+                    _uiState.value = _uiState.value.copy(
+                        isSearching = false,
+                        selectedHighlightData = highlightStoryList
+                    )
                 } else {
                     val rawError = response.errorBody()?.string()
                     _uiState.value = _uiState.value.copy(

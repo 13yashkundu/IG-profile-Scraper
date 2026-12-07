@@ -50,16 +50,17 @@ class Response_screen : Fragment() {
                                 .commit()
                         }
                     }
+
                     CategoryType.STORIES -> {
                         val storiesData = state.storiesData
-                        val storyItemsList = storiesData?.items ?: emptyList()
-                        viewBinding.contentRecycler.adapter = storyCircleAdapter(storyItemsList) { clickedStory ->
+                        viewBinding.contentRecycler.adapter = storyCircleAdapter(storiesData) { completeData, clickedPosition ->
                             parentFragmentManager.beginTransaction()
-                                .replace(R.id.fragment_container, storyDetail(clickedStory, storiesData))
+                                .replace(R.id.fragment_container, storyDetail(completeData, clickedPosition)) // 👈 Pass BOTH!
                                 .addToBackStack(null)
                                 .commit()
                         }
                     }
+
                     CategoryType.REELS ->{
                         viewModel.getPosts()
                         val reelsList = state.postList.filter{ it.type?.lowercase() == "video"}
@@ -71,20 +72,33 @@ class Response_screen : Fragment() {
                         }
                     }
 
-                    CategoryType.HIGHLIGHTS ->{
-                        val highlightList = state?.highlightData?.result?.items
-                        val mappedList : List<StoryItem> = highlightList?.map { highlight ->
+                    CategoryType.HIGHLIGHTS -> {
+                        val highlightList = state.highlightData?.result?.items ?: emptyList()
+                        val mappedItems = highlightList.map { highlight ->
                             StoryItem(
                                 id = highlight.id,
                                 thumbnailUrl = highlight.coverImageUrl,
                                 title = highlight.title
                             )
-                        }?: emptyList()
-                        viewBinding.contentRecycler.adapter = storyCircleAdapter(mappedList){ clickedItem ->
-                            val highlightId = clickedItem.id
+                        }
+                        val highlightContainer = StoryItems(items = mappedItems, owner = null)
 
+                        viewBinding.contentRecycler.adapter = storyCircleAdapter(highlightContainer) { clickedHighlight ->
+                            val highlightId = clickedHighlight.id ?: ""
+                            if (highlightId.isNotEmpty()) {
+                                viewModel.getSpecificHighlight(highlightId)
+                            }
+                        }
+
+                        if (state.selectedHighlightData != null) {
+                            val highlightData = state.selectedHighlightData
+                            parentFragmentManager.beginTransaction()
+                                .replace(R.id.fragment_container, storyDetail(highlightData))
+                                .addToBackStack(null)
+                                .commit()
                         }
                     }
+
                     else -> {}
                 }
 
