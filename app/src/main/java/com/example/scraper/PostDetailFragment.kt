@@ -27,6 +27,7 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
 
     private val viewModel: Home_ViewModel by activityViewModels()
     private var exoPlayer: ExoPlayer? = null
+    private var currentSlideIndex = 0
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -60,25 +61,70 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
                 .into(avatarView)
         }
 
-        // 3. Post Image & Video/Audio Setup
-        val firstMedia = selectedPost?.media?.firstOrNull()
-        val mediaItems = selectedPost
-        val isVideo = selectedPost?.type?.lowercase() == "video" ||
-                firstMedia?.hasAudio == true ||
-                (firstMedia?.duration ?: 0.0) > 0.0
+        // 3. Post Image / Carousel & Video Setup
+        val mediaList = selectedPost?.media ?: emptyList()
+        currentSlideIndex = 0
+        if (mediaList.isNotEmpty()) {
+            showSlide(view, mediaList)
+        }
 
-        val videoUrl = firstMedia?.url ?: ""
+        view.findViewById<View>(R.id.btn_next_slide)?.setOnClickListener {
+            if (currentSlideIndex < mediaList.size - 1) {
+                currentSlideIndex++
+                showSlide(view, mediaList)
+            }
+        }
+
+        view.findViewById<View>(R.id.btn_prev_slide)?.setOnClickListener {
+            if (currentSlideIndex > 0) {
+                currentSlideIndex--
+                showSlide(view, mediaList)
+            }
+        }
+
+        // 5. Metrics (Likes & Comments)
+        val likes = selectedPost?.likeCount ?: 0
+        val comments = selectedPost?.commentCount ?: 0
+        view.findViewById<TextView>(R.id.likes_count)?.text = if (likes > 0) likes.toString() else "0"
+        view.findViewById<TextView>(R.id.comments_count)?.text = if (comments > 0) comments.toString() else "0"
+
+        // 6. Caption
+        val captionText = selectedPost?.caption ?: ""
+        view.findViewById<TextView>(R.id.caption)?.text = captionText.ifEmpty { "No caption" }
+
+        // 7. Download Button
+        view.findViewById<View>(R.id.btn_download)?.setOnClickListener {
+            // Handle media download action
+        }
+    }
+
+    private fun showSlide(view: View, mediaList: List<media>) {
+        if (currentSlideIndex !in mediaList.indices) return
+
+        val currentMedia = mediaList[currentSlideIndex]
+        val mediaType = currentMedia.type?.lowercase()?.ifBlank { selectedPost?.type?.lowercase() }
+            ?: selectedPost?.type?.lowercase()
+        val videoUrl = currentMedia.url ?: ""
 
         val postImage = view.findViewById<ImageView>(R.id.post_image)
         val playerView = view.findViewById<PlayerView>(R.id.player_view)
         val btnPlay = view.findViewById<View>(R.id.btn_play)
         val mediaContainer = view.findViewById<View>(R.id.media_container)
+        val btnPrevSlide = view.findViewById<View>(R.id.btn_prev_slide)
+        val btnNextSlide = view.findViewById<View>(R.id.btn_next_slide)
+        val slideCount = view.findViewById<TextView>(R.id.slide_count)
+
+        exoPlayer?.release()
+        exoPlayer = null
+        playerView?.player = null
+        playerView?.visibility = View.GONE
+        postImage?.visibility = View.VISIBLE
 
         // Thumbnail image load
-        val thumbnailUrl = if (isVideo) {
-            firstMedia?.thumbnailUrl?.ifBlank { firstMedia.url } ?: ""
+        val thumbnailUrl = if (mediaType == "video") {
+            currentMedia.thumbnailUrl?.ifBlank { currentMedia.url } ?: ""
         } else {
-            firstMedia?.url?.ifBlank { firstMedia.thumbnailUrl } ?: firstMedia?.thumbnailUrl ?: ""
+            currentMedia.url?.ifBlank { currentMedia.thumbnailUrl } ?: currentMedia.thumbnailUrl ?: ""
         }
 
         if (postImage != null) {
@@ -89,51 +135,56 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
                 .into(postImage)
         }
 
-        // Toggle Play / Pause video lambda
-        val togglePlayPause = {
-            if (exoPlayer == null) {
-                // First tap: start video from beginning
-                btnPlay?.visibility = View.GONE
-                postImage?.visibility = View.INVISIBLE
-                playerView?.visibility = View.VISIBLE
-                playVideo(playerView, videoUrl)
-            } else if (exoPlayer?.isPlaying == true) {
-                // Currently playing: pause video and show play button overlay
-                exoPlayer?.pause()
-                btnPlay?.visibility = View.VISIBLE
-            } else {
-                // Currently paused: resume playing from current position
-                exoPlayer?.play()
-                btnPlay?.visibility = View.GONE
-            }
-        }
-
-        if (isVideo && videoUrl.isNotBlank()) {
+        if (mediaType == "video" && videoUrl.isNotBlank()) {
             btnPlay?.visibility = View.VISIBLE
 
-            // Attach toggle play/pause listener to entire video container, thumbnail, and play button
-            mediaContainer?.setOnClickListener { togglePlayPause() }
-            btnPlay?.setOnClickListener { togglePlayPause() }
-            postImage?.setOnClickListener { togglePlayPause() }
-            playerView?.setOnClickListener { togglePlayPause() }
+            val playClickListener = View.OnClickListener {
+                togglePlayPause(postImage, playerView, btnPlay, videoUrl)
+            }
+            mediaContainer?.setOnClickListener(playClickListener)
+            btnPlay?.setOnClickListener(playClickListener)
+            postImage?.setOnClickListener(playClickListener)
+            playerView?.setOnClickListener(playClickListener)
         } else {
             btnPlay?.visibility = View.GONE
-            playerView?.visibility = View.GONE
+            mediaContainer?.setOnClickListener(null)
+            btnPlay?.setOnClickListener(null)
+            postImage?.setOnClickListener(null)
+            playerView?.setOnClickListener(null)
         }
 
-        // 5. Metrics (Likes & Comments)
-        val likes = mediaItems?.likeCount ?: 0
-        val comments = mediaItems?.commentCount ?: 0
-        view.findViewById<TextView>(R.id.likes_count)?.text = if (likes > 0) likes.toString() else "0"
-        view.findViewById<TextView>(R.id.comments_count)?.text = if (comments > 0) comments.toString() else "0"
+        if (mediaList.size > 1) {
+            slideCount?.visibility = View.VISIBLE
+            slideCount?.text = "${currentSlideIndex + 1} / ${mediaList.size}"
+            btnPrevSlide?.visibility = if (currentSlideIndex > 0) View.VISIBLE else View.GONE
+            btnNextSlide?.visibility = if (currentSlideIndex < mediaList.size - 1) View.VISIBLE else View.GONE
+        } else {
+            slideCount?.visibility = View.GONE
+            btnPrevSlide?.visibility = View.GONE
+            btnNextSlide?.visibility = View.GONE
+        }
+    }
 
-        // 6. Caption
-        val captionText = mediaItems?.caption ?: ""
-        view.findViewById<TextView>(R.id.caption)?.text = captionText.ifEmpty { "No caption" }
-
-        // 7. Download Button
-        view.findViewById<View>(R.id.btn_download)?.setOnClickListener {
-            // Handle media download action
+    private fun togglePlayPause(
+        postImage: ImageView?,
+        playerView: PlayerView?,
+        btnPlay: View?,
+        videoUrl: String
+    ) {
+        if (exoPlayer == null) {
+            // First tap: start video from beginning
+            btnPlay?.visibility = View.GONE
+            postImage?.visibility = View.INVISIBLE
+            playerView?.visibility = View.VISIBLE
+            playVideo(playerView, videoUrl)
+        } else if (exoPlayer?.isPlaying == true) {
+            // Currently playing: pause video and show play button overlay
+            exoPlayer?.pause()
+            btnPlay?.visibility = View.VISIBLE
+        } else {
+            // Currently paused: resume playing from current position
+            exoPlayer?.play()
+            btnPlay?.visibility = View.GONE
         }
     }
 

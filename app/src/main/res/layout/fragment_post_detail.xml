@@ -140,6 +140,77 @@
                         app:tint="@color/white" />
                 </FrameLayout>
 
+                <!-- Carousel Slide Counter Badge (e.g. 1 / 4) -->
+                <TextView
+                    android:id="@+id/slide_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/bg_dark_card"
+                    android:fontFamily="sans-serif-bold"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:textColor="@color/white"
+                    android:textSize="12sp"
+                    android:visibility="gone"
+                    app:layout_constraintEnd_toEndOf="@id/post_image"
+                    app:layout_constraintTop_toTopOf="@id/post_image"
+                    tools:text="1 / 4"
+                    tools:visibility="visible" />
+
+                <!-- Previous Slide Button -->
+                <FrameLayout
+                    android:id="@+id/btn_prev_slide"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="12dp"
+                    android:background="@drawable/bg_circle_badge"
+                    android:clickable="true"
+                    android:contentDescription="Previous Slide"
+                    android:focusable="true"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@id/post_image"
+                    app:layout_constraintStart_toStartOf="@id/post_image"
+                    app:layout_constraintTop_toTopOf="@id/post_image">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Previous Slide"
+                        android:src="@drawable/ic_chevron_left"
+                        app:tint="@color/white" />
+
+                </FrameLayout>
+
+
+
+
+                <!-- Next Slide Button -->
+                <FrameLayout
+                    android:id="@+id/btn_next_slide"
+                    android:layout_width="36dp"
+                    android:layout_height="36dp"
+                    android:layout_marginEnd="12dp"
+                    android:background="@drawable/bg_circle_badge"
+                    android:clickable="true"
+                    android:contentDescription="Next Slide"
+                    android:focusable="true"
+                    android:visibility="gone"
+                    app:layout_constraintBottom_toBottomOf="@id/post_image"
+                    app:layout_constraintEnd_toEndOf="@id/post_image"
+                    app:layout_constraintTop_toTopOf="@id/post_image"
+                    tools:visibility="visible">
+
+                    <ImageView
+                        android:layout_width="22dp"
+                        android:layout_height="22dp"
+                        android:layout_gravity="center"
+                        android:src="@drawable/ic_chevron_right"
+                        app:tint="@color/white" />
+                </FrameLayout>
+
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <!-- Likes, Comments & Download Action Row -->

@@ -22,6 +22,7 @@ data class items(
 
 data class media(
     val url: String? = "",
+    val type : String? = "",
     val thumbnailUrl: String? = "",
     val width: Int? = 0,
     val height: Int? = 0,
