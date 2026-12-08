@@ -128,7 +128,8 @@
         android:id="@+id/btn_center_play_pause"
         android:layout_width="56dp"
         android:layout_height="56dp"
-        android:background="@drawable/bg_dark_card"
+        android:clickable="true"
+        android:focusable="true"
         android:visibility="gone"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
@@ -137,8 +138,8 @@
 
         <ImageView
             android:id="@+id/img_play_pause_icon"
-            android:layout_width="28dp"
-            android:layout_height="28dp"
+            android:layout_width="60dp"
+            android:layout_height="60dp"
             android:layout_gravity="center"
             android:contentDescription="Play or Pause"
             android:src="@drawable/ic_play"
