@@ -79,6 +79,7 @@ class Home_fragment : Fragment() {
 
                 if (state.errMsg.isNotEmpty()) {
                     Toast.makeText(requireContext(), state.errMsg, Toast.LENGTH_SHORT).show()
+                    viewModel.onErrorShown()
                 }
 
                 if (state.shouldNavigate) {

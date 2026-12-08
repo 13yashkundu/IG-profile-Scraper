@@ -75,6 +75,7 @@ class Home_ViewModel : ViewModel() {
                 postList = emptyList(),
                 storiesData = null,
                 highlightData = null,
+                selectedHighlightData = null,
                 selectedCategory = CategoryType.PROFILE
             )
 
@@ -127,10 +128,19 @@ class Home_ViewModel : ViewModel() {
         _uiState.value = _uiState.value.copy(shouldNavigate = false)
     }
 
+    fun onHighlightOpened() {
+        _uiState.value = _uiState.value.copy(selectedHighlightData = null)
+    }
+
+    fun onErrorShown() {
+        _uiState.value = _uiState.value.copy(errMsg = "")
+    }
+
     fun getPosts(){
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
-                isSearching = true
+                isSearching = true,
+                errMsg = ""
             )
 
             try {
@@ -162,7 +172,10 @@ class Home_ViewModel : ViewModel() {
 
     fun getStories() {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isSearching = true)
+            _uiState.value = _uiState.value.copy(
+                isSearching = true,
+                errMsg = ""
+            )
 
             try {
                 val response = repository.getStories(activeUser)
@@ -192,6 +205,7 @@ class Home_ViewModel : ViewModel() {
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
                 isSearching = true,
+                errMsg = "",
                 highlightData = null
             )
             try {
@@ -220,11 +234,22 @@ class Home_ViewModel : ViewModel() {
 
     fun getSpecificHighlight(highlightId: String) {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isSearching = true)
+            _uiState.value = _uiState.value.copy(
+                isSearching = true,
+                errMsg = "",
+                selectedHighlightData = null
+            )
             try {
                 val response = repository.getSpecificHighlight(highlightId)
                 if (response.isSuccessful) {
                     val highlightStoryItems = response.body()?.result?.items
+                    if (highlightStoryItems.isNullOrEmpty()) {
+                        _uiState.value = _uiState.value.copy(
+                            isSearching = false,
+                            errMsg = "No stories found in this highlight"
+                        )
+                        return@launch
+                    }
 
                     // Construct owner from current profileInfo
                     val currentProfile = _uiState.value.profileInfo
@@ -263,7 +288,9 @@ class Home_ViewModel : ViewModel() {
             profileInfo = null,
             storiesData = null,
             postList = emptyList(),
-            highlightData = null
+            highlightData = null,
+            selectedHighlightData = null,
+            errMsg = ""
         )
     }
 

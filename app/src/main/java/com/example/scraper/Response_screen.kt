@@ -47,6 +47,7 @@ class Response_screen : Fragment() {
                 if (state.errMsg.isNotEmpty() && state.errMsg != lastShownError) {
                     lastShownError = state.errMsg
                     Toast.makeText(requireContext(), state.errMsg, Toast.LENGTH_SHORT).show()
+                    viewModel.onErrorShown()
                 } else if (state.errMsg.isEmpty()) {
                     lastShownError = ""
                 }
@@ -149,6 +150,7 @@ class Response_screen : Fragment() {
                         val highlightData = state.selectedHighlightData
                         if (highlightData != null && highlightData !== lastOpenedHighlight) {
                             lastOpenedHighlight = highlightData
+                            viewModel.onHighlightOpened()
                             navigateWithAnimation(storyDetail(highlightData))
                         }
                     }

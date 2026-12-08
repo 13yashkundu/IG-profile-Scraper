@@ -76,19 +76,38 @@ class storyDetail(val selectedStory: StoryItems? = null, val initialPosition: In
         view.findViewById<TextView>(R.id.tv_story_time)?.text = timeAgoText
 
         // Media Load Karein (Image vs Video)
-        val mediaUrl = currentItem.url ?: currentItem.thumbnailUrl ?: ""
+        val mediaUrl = currentItem.url?.takeIf { it.isNotBlank() }
+            ?: currentItem.versions?.firstOrNull { !it.url.isNullOrBlank() }?.url
+            ?: currentItem.thumbnailUrl?.takeIf { it.isNotBlank() }
+            ?: ""
         val imageView = view.findViewById<ImageView>(R.id.story_image_view)
         val videoView = view.findViewById<VideoView>(R.id.story_video_view)
 
-        if (currentItem.type?.lowercase() == "video") {
+        val isVideo = currentItem.type?.lowercase() == "video" ||
+            (currentItem.duration ?: 0.0) > 0.0
+
+        videoView?.stopPlayback()
+
+        if (isVideo && mediaUrl.isNotEmpty()) {
             imageView?.visibility = View.GONE
             videoView?.visibility = View.VISIBLE
-            if (mediaUrl.isNotEmpty()) {
-                videoView?.setVideoURI(Uri.parse(mediaUrl))
-                videoView?.setOnPreparedListener { mp ->
-                    mp.isLooping = false
-                    videoView.start()
+            videoView?.setOnErrorListener { _, _, _ ->
+                videoView.visibility = View.GONE
+                imageView?.visibility = View.VISIBLE
+                val fallbackThumb = currentItem.thumbnailUrl?.takeIf { it.isNotBlank() }
+                if (imageView != null && fallbackThumb != null) {
+                    Glide.with(this)
+                        .load(fallbackThumb)
+                        .placeholder(R.drawable.ic_spy_hat_glasses)
+                        .error(R.drawable.ic_spy_hat_glasses)
+                        .into(imageView)
                 }
+                true
+            }
+            videoView?.setVideoURI(Uri.parse(mediaUrl))
+            videoView?.setOnPreparedListener { mp ->
+                mp.isLooping = false
+                videoView.start()
             }
         } else {
             videoView?.visibility = View.GONE
@@ -101,6 +120,11 @@ class storyDetail(val selectedStory: StoryItems? = null, val initialPosition: In
                     .into(imageView)
             }
         }
+    }
+
+    override fun onDestroyView() {
+        view?.findViewById<VideoView>(R.id.story_video_view)?.stopPlayback()
+        super.onDestroyView()
     }
 
     private fun formatTimeAgo(takenAt: Long?): String {
