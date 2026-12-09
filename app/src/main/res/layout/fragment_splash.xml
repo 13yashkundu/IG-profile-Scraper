@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/splash_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_premium_dark_gradient">
+
+    <!-- Logo & Radar Stage -->
+    <FrameLayout
+        android:id="@+id/logo_stage"
+        android:layout_width="210dp"
+        android:layout_height="210dp"
+        app:layout_constraintBottom_toTopOf="@+id/brand_container"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_chainStyle="packed">
+
+        <!-- Expanding Radar Rings -->
+        <View
+            android:id="@+id/radar_ring_1"
+            android:layout_width="136dp"
+            android:layout_height="136dp"
+            android:layout_gravity="center"
+            android:alpha="0"
+            android:background="@drawable/bg_radar_ring" />
+
+        <View
+            android:id="@+id/radar_ring_2"
+            android:layout_width="136dp"
+            android:layout_height="136dp"
+            android:layout_gravity="center"
+            android:alpha="0"
+            android:background="@drawable/bg_radar_ring" />
+
+        <!-- Animated Spy Logo -->
+        <ImageView
+            android:id="@+id/iv_splash_logo"
+            android:layout_width="124dp"
+            android:layout_height="124dp"
+            android:layout_gravity="center"
+            android:contentDescription="Scraper Logo"
+            android:src="@drawable/avd_spy_intro" />
+
+        <!-- Laser Scanner Sweep Bar -->
+        <View
+            android:id="@+id/scan_laser_line"
+            android:layout_width="110dp"
+            android:layout_height="2dp"
+            android:layout_gravity="center"
+            android:alpha="0"
+            android:background="@color/accent_cyan" />
+    </FrameLayout>
+
+    <!-- Dual-Tone Brand Title -->
+    <LinearLayout
+        android:id="@+id/brand_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:alpha="0"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/logo_stage">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.04"
+                android:text="Scrap"
+                android:textColor="@color/text_primary"
+                android:textSize="34sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-black"
+                android:letterSpacing="0.04"
+                android:text="er"
+                android:textColor="@color/accent_pink"
+                android:textSize="34sp" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/tv_splash_tagline"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.26"
+            android:text="STEALTH ENGINE"
+            android:textColor="@color/text_secondary"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <!-- Bottom Stealth Boot Progress & Status -->
+    <LinearLayout
+        android:id="@+id/boot_footer"
+        android:layout_width="220dp"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="48dp"
+        android:alpha="0"
+        android:gravity="center"
+        android:orientation="vertical"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <TextView
+            android:id="@+id/tv_boot_status"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif-medium"
+            android:letterSpacing="0.12"
+            android:text="INITIALIZING STEALTH..."
+            android:textColor="@color/accent_cyan"
+            android:textSize="10sp" />
+
+        <ProgressBar
+            android:id="@+id/progress_boot"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_marginTop="10dp"
+            android:max="100"
+            android:progress="0"
+            android:progressTint="@color/accent_pink"
+            android:progressBackgroundTint="#232B3E" />
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>
