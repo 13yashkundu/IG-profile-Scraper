@@ -29,6 +29,37 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
     private var exoPlayer: ExoPlayer? = null
     private var currentSlideIndex = 0
 
+    private var pendingDownloadAction: (() -> Unit)? = null
+
+    private val storagePermissionLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ){isGranted ->
+        if (isGranted){
+            pendingDownloadAction?.invoke()
+        }else{
+            Toast.makeText(requireContext(), "Storage permission required", Toast.LENGTH_SHORT).show()
+        }
+        pendingDownloadAction = null
+    }
+
+    private fun startDownload(url : String?, isVideo : Boolean, username : String?){
+        if (android.os.Build.VERSION.SDK_INT<android.os.Build.VERSION_CODES.Q){
+            val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+                requireContext(),
+                android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+            ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+            if (!granted){
+                pendingDownloadAction = {
+                    MediaDownloader.download(requireContext(), url, isVideo, username)
+                }
+                storagePermissionLauncher.launch(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                return
+            }
+        }
+        MediaDownloader.download(requireContext(), url, isVideo, username)
+
+    }
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -94,7 +125,14 @@ class PostDetailFragment(val selectedPost: items? = null) : Fragment() {
 
         // 7. Download Button
         view.findViewById<View>(R.id.btn_download)?.setOnClickListener {
-            // Handle media download action
+            val currentMedia = mediaList.getOrNull(currentSlideIndex) ?: return@setOnClickListener
+            val mediaType = currentMedia.type?.lowercase()?.ifBlank { selectedPost?.type?.lowercase() }
+                ?: selectedPost?.type?.lowercase()
+            val isVideo = mediaType == "video"
+            val downloadUrl : String? = currentMedia.url?.ifBlank { currentMedia.thumbnailUrl }
+                ?: currentMedia.thumbnailUrl
+
+            startDownload(downloadUrl, isVideo, usernameText)
         }
     }
 
