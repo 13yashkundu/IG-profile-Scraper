@@ -29,6 +29,42 @@ class storyDetail(val selectedStory: StoryItems? = null, val initialPosition: In
     private val progressHandler = Handler(Looper.getMainLooper())
     private var progressRunnable: Runnable? = null
 
+    private var pendingDownloadAction: (() -> Unit)? = null
+
+    private val storagePermissionLauncher = registerForActivityResult(
+        androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        if (isGranted) {
+            pendingDownloadAction?.invoke()
+        } else {
+            android.widget.Toast.makeText(
+                requireContext(),
+                "Storage permission required",
+                android.widget.Toast.LENGTH_SHORT
+            ).show()
+        }
+        pendingDownloadAction = null
+    }
+
+
+    private fun startDownload(url: String?, isVideo: Boolean, username: String?) {
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.Q) {
+            val granted = androidx.core.content.ContextCompat.checkSelfPermission(
+                requireContext(),
+                android.Manifest.permission.WRITE_EXTERNAL_STORAGE
+            ) == android.content.pm.PackageManager.PERMISSION_GRANTED
+
+            if (!granted) {
+                pendingDownloadAction = {
+                    MediaDownloader.download(requireContext(), url, isVideo, username)
+                }
+                storagePermissionLauncher.launch(android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                return
+            }
+        }
+        MediaDownloader.download(requireContext(), url, isVideo, username)
+    }
+
     override fun onCreateView(
         inflater: LayoutInflater,
         container: ViewGroup?,
@@ -95,6 +131,17 @@ class storyDetail(val selectedStory: StoryItems? = null, val initialPosition: In
         view.setOnTouchListener { _, event ->
             gestureDetector.onTouchEvent(event)
         }
+
+        view.findViewById<View>(R.id.btn_download_video)?.setOnClickListener {
+            val currentItem = storyList.getOrNull(currentIndex) ?: return@setOnClickListener
+            val isVideo = currentItem.type?.lowercase() == "video" ||
+                    (currentItem.duration ?: 0.0) > 0.0
+            val downloadUrl = currentItem.url?.takeIf { it.isNotBlank() }
+                ?: currentItem.versions?.firstOrNull { !it.url.isNullOrBlank() }?.url
+                ?: currentItem.thumbnailUrl?.takeIf { it.isNotBlank() }
+
+            startDownload(downloadUrl, isVideo, owner?.username)
+        }
     }
 
     private fun goToPreviousStory(view: View) {
@@ -132,6 +179,8 @@ class storyDetail(val selectedStory: StoryItems? = null, val initialPosition: In
         }
     }
 
+
+
     private fun startProgressUpdates(videoView: VideoView, view: View) {
         stopProgressUpdates()
         val progressBar = view.findViewById<ProgressBar>(R.id.story_progress_1) ?: return
@@ -151,6 +200,7 @@ class storyDetail(val selectedStory: StoryItems? = null, val initialPosition: In
         progressRunnable = runnable
         progressHandler.post(runnable)
     }
+
 
     private fun stopProgressUpdates() {
         progressRunnable?.let { progressHandler.removeCallbacks(it) }
