@@ -140,6 +140,8 @@ class Home_ViewModel : ViewModel() {
     }
 
     fun getPosts(){
+        if (_uiState.value.hasFetchedPosts) return
+
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
                 isSearching = true,
@@ -148,7 +150,6 @@ class Home_ViewModel : ViewModel() {
 
 
             try {
-                if (_uiState.value.hasFetchedPosts) return@launch
             val response = repository.getPosts(activeUser)
             if (response.isSuccessful) {
                 val postList = response.body()?.result?.items ?: emptyList()
@@ -176,6 +177,9 @@ class Home_ViewModel : ViewModel() {
     }
 
     fun getStories() {
+
+        if (_uiState.value.hasFetchedStories) return
+
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
                 isSearching = true,
@@ -183,7 +187,6 @@ class Home_ViewModel : ViewModel() {
             )
 
             try {
-                if (_uiState.value.hasFetchedStories) return@launch
                 val response = repository.getStories(activeUser)
                 if (response.isSuccessful) {
                     val storyItemsObj = response.body()?.result
@@ -209,6 +212,9 @@ class Home_ViewModel : ViewModel() {
     }
 
     fun getHighlightList() {
+
+        if (_uiState.value.hasFetchedHighlights) return
+
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
                 isSearching = true,
@@ -216,7 +222,6 @@ class Home_ViewModel : ViewModel() {
                 highlightData = null
             )
             try {
-                if (_uiState.value.hasFetchedHighlights) return@launch
                 val response = repository.getHighlightList(activeUser)
                 if (response.isSuccessful) {
                     val highlights = response.body()
