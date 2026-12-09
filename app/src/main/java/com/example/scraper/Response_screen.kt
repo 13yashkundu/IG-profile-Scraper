@@ -151,6 +151,7 @@ class Response_screen : Fragment() {
                         if (highlightData != null && highlightData !== lastOpenedHighlight) {
                             lastOpenedHighlight = highlightData
                             viewModel.onHighlightOpened()
+                            lastOpenedHighlight = null
                             navigateWithAnimation(storyDetail(highlightData))
                         }
                     }

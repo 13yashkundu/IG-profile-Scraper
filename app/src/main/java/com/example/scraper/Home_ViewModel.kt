@@ -64,6 +64,8 @@ class Home_ViewModel : ViewModel() {
     val repository : Home_Repository = Home_Repository()
 
     var activeUser : String = " "
+
+    var highlightCache = mutableMapOf<String, StoryItems>()
     fun selectCategory(category: CategoryType) {
         _uiState.value = _uiState.value.copy(selectedCategory = category)
     }
@@ -247,6 +249,15 @@ class Home_ViewModel : ViewModel() {
     }
 
     fun getSpecificHighlight(highlightId: String) {
+        val cachedHighlight = highlightCache[highlightId]
+        if (cachedHighlight != null){
+            _uiState.value= _uiState.value.copy(
+                isSearching = false,
+                errMsg = "",
+                selectedHighlightData = cachedHighlight
+            )
+            return
+        }
         viewModelScope.launch {
             _uiState.value = _uiState.value.copy(
                 isSearching = true,
@@ -277,6 +288,8 @@ class Home_ViewModel : ViewModel() {
                         owner = ownerInfo
                     )
 
+                    highlightCache[highlightId] = highlightStoryList
+
                     _uiState.value = _uiState.value.copy(
                         isSearching = false,
                         selectedHighlightData = highlightStoryList
@@ -298,6 +311,8 @@ class Home_ViewModel : ViewModel() {
     }
 
     fun clearProfileData(){
+        highlightCache.clear()
+
         _uiState.value = _uiState.value.copy(
             profileInfo = null,
             storiesData = null,
@@ -307,7 +322,8 @@ class Home_ViewModel : ViewModel() {
             errMsg = "",
             hasFetchedPosts= false,
             hasFetchedStories = false,
-            hasFetchedHighlights = false
+            hasFetchedHighlights = false,
+
         )
     }
 
