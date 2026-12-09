@@ -182,9 +182,7 @@ class Response_screen : Fragment() {
         viewBinding.cardReels.setOnClickListener {
             bouncePill(it)
             viewModel.selectCategory(CategoryType.REELS)
-            if (viewModel.uiState.value.postList.isEmpty()) {
                 viewModel.getPosts()
-            }
         }
 
         viewBinding.cardHighlights.setOnClickListener {
@@ -344,6 +342,8 @@ class Response_screen : Fragment() {
 
     override fun onDestroy() {
         super.onDestroy()
-        viewModel.clearProfileData()
+        if (isRemoving || requireActivity().isFinishing) {
+            viewModel.clearProfileData()
+        }
     }
 }

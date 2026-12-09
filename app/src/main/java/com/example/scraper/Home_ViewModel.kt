@@ -22,7 +22,10 @@ data class HomeUiState(
     val storiesData : StoryItems? = null,
     val shouldNavigate : Boolean = false,
     val selectedHighlightData: StoryItems? = null,
-    val highlightData : highlightInfo? = null
+    val highlightData : highlightInfo? = null,
+    val hasFetchedPosts: Boolean = false,
+    val hasFetchedStories: Boolean = false,
+    val hasFetchedHighlights: Boolean = false
 )
 
 
@@ -143,14 +146,16 @@ class Home_ViewModel : ViewModel() {
                 errMsg = ""
             )
 
-            try {
 
+            try {
+                if (_uiState.value.hasFetchedPosts) return@launch
             val response = repository.getPosts(activeUser)
             if (response.isSuccessful) {
                 val postList = response.body()?.result?.items ?: emptyList()
                 _uiState.value = _uiState.value.copy(
                     isSearching = false,
-                    postList = postList
+                    postList = postList,
+                    hasFetchedPosts = true
                 )
             } else {
                 val rawError = response.errorBody()?.string()
@@ -178,12 +183,14 @@ class Home_ViewModel : ViewModel() {
             )
 
             try {
+                if (_uiState.value.hasFetchedStories) return@launch
                 val response = repository.getStories(activeUser)
                 if (response.isSuccessful) {
                     val storyItemsObj = response.body()?.result
                     _uiState.value = _uiState.value.copy(
                         isSearching = false,
-                        storiesData = storyItemsObj
+                        storiesData = storyItemsObj,
+                        hasFetchedStories = true
                     )
                 } else {
                     val rawError = response.errorBody()?.string()
@@ -209,12 +216,14 @@ class Home_ViewModel : ViewModel() {
                 highlightData = null
             )
             try {
+                if (_uiState.value.hasFetchedHighlights) return@launch
                 val response = repository.getHighlightList(activeUser)
                 if (response.isSuccessful) {
                     val highlights = response.body()
                     _uiState.value = _uiState.value.copy(
                         isSearching = false,
-                        highlightData = highlights
+                        highlightData = highlights,
+                        hasFetchedHighlights = true
                     )
                 } else {
                     val rawError = response.errorBody()?.string()
@@ -290,7 +299,10 @@ class Home_ViewModel : ViewModel() {
             postList = emptyList(),
             highlightData = null,
             selectedHighlightData = null,
-            errMsg = ""
+            errMsg = "",
+            hasFetchedPosts= false,
+            hasFetchedStories = false,
+            hasFetchedHighlights = false
         )
     }
 
