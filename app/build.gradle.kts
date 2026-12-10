@@ -3,6 +3,7 @@ import kotlin.apply
 
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.ksp)
 }
 val localProperties = Properties().apply {
     load(rootProject.file("local.properties").inputStream())
@@ -53,6 +54,10 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.room.runtime)
+    implementation(libs.androidx.room.ktx)
+    ksp(libs.androidx.room.compiler)
+
     implementation("com.github.bumptech.glide:glide:4.16.0")
     implementation("androidx.fragment:fragment-ktx:1.8.5")
     implementation("com.squareup.retrofit2:retrofit:2.11.0")
