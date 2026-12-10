@@ -1,5 +1,6 @@
 package com.example.scraper
 
+import android.accounts.NetworkErrorException
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -7,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import java.io.IOException
+import java.net.ConnectException
 import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 enum class CategoryType {
@@ -169,12 +171,27 @@ class Home_ViewModel : ViewModel() {
                 )
             }
 
-        }catch (ex : Exception){
-            _uiState.value = _uiState.value.copy(
-                isSearching = false,
-                errMsg = parseNetworkException(ex)
-            )
-        }
+        } catch (ex: UnknownHostException) {
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "No Internet conection"
+                )
+            }catch (ex: SocketTimeoutException) {
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Conection timeout, Server is busy"
+                )
+            }catch (ex : ConnectException){
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Couldn't connect to server, please try agaian later"
+                )
+            }catch (ex : Exception){
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Something went wrong, please try again later"
+                )
+            }
         }
     }
 
@@ -204,12 +221,29 @@ class Home_ViewModel : ViewModel() {
                         errMsg = parseHttpError(response.code(), rawError)
                     )
                 }
-            } catch (ex: Exception) {
+            } catch (ex: UnknownHostException) {
                 _uiState.value = _uiState.value.copy(
                     isSearching = false,
-                    errMsg = parseNetworkException(ex)
+                    errMsg = "No Internet conection"
+                )
+            }catch (ex: SocketTimeoutException) {
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Conection timeout, Server is busy"
+                )
+            }catch (ex : ConnectException){
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Couldn't connect to server, please try agaian later"
+                )
+            }catch (ex : Exception){
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Something went wrong, please try again later"
                 )
             }
+
+
         }
     }
 
@@ -239,10 +273,25 @@ class Home_ViewModel : ViewModel() {
                         errMsg = parseHttpError(response.code(), rawError)
                     )
                 }
-            } catch (ex: Exception) {
+            }  catch (ex: UnknownHostException) {
                 _uiState.value = _uiState.value.copy(
                     isSearching = false,
-                    errMsg = parseNetworkException(ex)
+                    errMsg = "No Internet conection"
+                )
+            }catch (ex: SocketTimeoutException) {
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Conection timeout, Server is busy"
+                )
+            }catch (ex : ConnectException){
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Couldn't connect to server, please try agaian later"
+                )
+            }catch (ex : Exception){
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Something went wrong, please try again later"
                 )
             }
         }
@@ -301,10 +350,25 @@ class Home_ViewModel : ViewModel() {
                         errMsg = parseHttpError(response.code(), rawError)
                     )
                 }
-            } catch (ex: Exception) {
+            }  catch (ex: UnknownHostException) {
                 _uiState.value = _uiState.value.copy(
                     isSearching = false,
-                    errMsg = parseNetworkException(ex)
+                    errMsg = "No Internet conection"
+                )
+            }catch (ex: SocketTimeoutException) {
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Conection timeout, Server is busy"
+                )
+            }catch (ex : ConnectException){
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Couldn't connect to server, please try agaian later"
+                )
+            }catch (ex : Exception){
+                _uiState.value = _uiState.value.copy(
+                    isSearching = false,
+                    errMsg = "Something went wrong, please try again later"
                 )
             }
         }
