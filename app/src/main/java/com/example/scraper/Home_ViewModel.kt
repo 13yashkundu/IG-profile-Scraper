@@ -1,11 +1,13 @@
 package com.example.scraper
 
-import android.accounts.NetworkErrorException
-import android.util.Log
-import androidx.lifecycle.ViewModel
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import java.io.IOException
 import java.net.ConnectException
@@ -59,11 +61,20 @@ private fun parseHttpError(statusCode: Int, rawErrorBody: String?): String {
         else -> "API Error $statusCode: ${rawErrorBody ?: "Unknown error"}"
     }
 }
-class Home_ViewModel : ViewModel() {
+class Home_ViewModel(application: Application) : AndroidViewModel(application) {
     val _uiState = MutableStateFlow(HomeUiState())
     val uiState = _uiState.asStateFlow()
 
     val repository : Home_Repository = Home_Repository()
+
+    private val historyDao = AppDatabase.getDatabase(application).historyDao()
+
+    val searchHistory: StateFlow<List<HistoryEntity>> = historyDao.getHistory()
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.WhileSubscribed(5000),
+            initialValue = emptyList()
+        )
 
     var activeUser : String = " "
 
@@ -104,6 +115,14 @@ class Home_ViewModel : ViewModel() {
 
                 val scrapedProfile = response.body()?.result
                 if (response.isSuccessful && scrapedProfile != null) {
+                    historyDao.insertHistory(
+                        HistoryEntity(
+                            username = (scrapedProfile.username ?: cleanUsername).lowercase(),
+                            fullName = scrapedProfile.fullName,
+                            profilePicture = scrapedProfile.avatarUrl,
+                            takenAt = System.currentTimeMillis()
+                        )
+                    )
 
                         _uiState.value = _uiState.value.copy(
                             isSearching = false,
@@ -371,6 +390,18 @@ class Home_ViewModel : ViewModel() {
                     errMsg = "Something went wrong, please try again later"
                 )
             }
+        }
+    }
+
+    fun deleteHistory(username: String) {
+        viewModelScope.launch {
+            historyDao.deleteByUsername(username)
+        }
+    }
+
+    fun clearAllHistory() {
+        viewModelScope.launch {
+            historyDao.clearAll()
         }
     }
 
