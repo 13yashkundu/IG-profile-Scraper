@@ -8,10 +8,12 @@ import android.view.View
 import android.view.ViewGroup
 import android.view.animation.DecelerateInterpolator
 import android.view.animation.OvershootInterpolator
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.lifecycle.lifecycleScope
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.scraper.databinding.FragmentHomeFragmentBinding
 import kotlinx.coroutines.launch
 
@@ -96,6 +98,35 @@ class Home_fragment : Fragment() {
                         .commit()
                 }
             }
+        }
+
+        val historyAdapter = HistoryAdapter(
+            onItemClick = { items ->
+                binding.searchInput.setText(items.username)
+                binding.searchInput.setSelection(items.username.length)
+                viewModel.getProfile(items.username)
+            },
+            onDeleteClick = { items ->
+                viewModel.deleteHistory(items.username)
+            }
+        )
+
+        binding.historyRecycler.layoutManager = LinearLayoutManager(requireContext())
+        binding.historyRecycler.adapter = historyAdapter
+        viewLifecycleOwner.lifecycleScope.launch {
+            viewModel.searchHistory.collect { historyList ->
+                val hasHistory = historyList.isNotEmpty()
+                binding.historyRecycler.visibility = if (hasHistory) View.VISIBLE else View.GONE
+                binding.emptyHistoryLayout.visibility = if (hasHistory) View.GONE else View.VISIBLE
+                binding.btnClearHistory.visibility = if (hasHistory) View.VISIBLE else View.GONE
+                historyAdapter.submitList(historyList)
+            }
+        }
+
+
+
+        binding.btnClearHistory.setOnClickListener {
+            viewModel.clearAllHistory()
         }
 
         binding.searchButton.setOnClickListener { button ->

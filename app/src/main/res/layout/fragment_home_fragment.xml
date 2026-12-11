@@ -409,10 +409,13 @@
                     android:textSize="18sp" />
 
                 <TextView
+                    android:id="@+id/btn_clear_history"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_marginEnd="2dp"
-                    android:text="See all"
+                    android:text="Clear all"
+                    android:clickable="true"
+                    android:focusable="true"
                     android:textColor="@color/accent_cyan"
                     android:visibility="gone" />
             </LinearLayout>
@@ -434,6 +437,7 @@
 
                 <!-- Empty State + 1-Tap Quick-Try Chips -->
                 <LinearLayout
+                    android:id="@+id/empty_history_layout"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_gravity="center"
